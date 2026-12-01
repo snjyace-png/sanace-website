@@ -45,6 +45,44 @@ if (themeToggle) {
   headerCollapseObserver.observe(heroSentinel);
 })();
 
+// Subtle background parallax -- nudges .landing-bg-image a few px on scroll
+// as the landing section passes through the viewport. Capped tightly
+// (+/-10px, within the 12px oversized budget set in CSS) so the image can
+// never visibly drift out of sync with the project cards positioned by
+// percentage over it -- see css/style.css .landing-bg for why this is a
+// separate layer rather than a plain background-image on the section.
+if (!prefersReduced) {
+  (function () {
+    var landingBg = document.querySelector('.landing-bg');
+    var landingBgImage = document.querySelector('.landing-bg-image');
+    if (!landingBg || !landingBgImage) return;
+
+    var ticking = false;
+
+    function updateParallax() {
+      ticking = false;
+      var rect = landingBg.getBoundingClientRect();
+      var vh = window.innerHeight;
+      var total = rect.height + vh;
+      var progress = total > 0 ? (vh - rect.top) / total : 0.5; // 0..1 through the section
+      var centered = Math.max(-1, Math.min(1, (progress - 0.5) * 2));
+      var offset = centered * 10;
+      landingBgImage.style.transform = 'translateY(' + offset.toFixed(1) + 'px)';
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateParallax);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    updateParallax();
+  })();
+}
+
 // Mobile hamburger: toggles .header-mobile-menu open/closed, closes on an
 // outside click or on picking a link (so it doesn't linger after navigating
 // to a same-page anchor).

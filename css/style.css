@@ -592,17 +592,28 @@ main {
    (unchanged, lives in <header>) and the project card stack below, placed
    at the same vertical position as the blank gap in the source artwork
    (measured: ~42% to ~69% down the full image height).
-   ========================================================================== */
 
+   The image itself sits on its own child layer (.landing-bg-image),
+   oversized by 24px vertically, so js/script.js can nudge it a few px on
+   scroll for a subtle parallax wobble without ever exposing an edge or
+   drifting the image out of sync with the card stack positioned above it
+   by percentage -- the card math only cares about .landing-bg's own box,
+   which never moves. */
 .landing-bg {
   position: relative;
   width: 100%;
   aspect-ratio: 8000 / 17087;
-  background-image: url("../media/brand/landing-background.webp");
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
   border-radius: 2rem;
   overflow: hidden;
+}
+
+.landing-bg-image {
+  position: absolute;
+  inset: -12px 0;
+  background-image: url("../media/brand/landing-background.webp");
+  background-size: 100% calc(100% + 24px);
+  background-repeat: no-repeat;
+  will-change: transform;
 }
 
 .project-stack-overlay {
