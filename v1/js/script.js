@@ -12,9 +12,9 @@ if (showreelVideo && prefersReduced) {
   showreelVideo.pause();
 }
 
-// MANTHIRA intro video: auto-scroll into the case study once it ends
-var manthiraIntroVideo = document.getElementById('manthiraIntroVideo');
-if (manthiraIntroVideo) {
+// Case-study intro video: auto-scroll into the case study once it ends
+var caseIntroVideo = document.getElementById('caseIntroVideo');
+if (caseIntroVideo) {
   var scrollToContent = function () {
     var target = document.getElementById('project');
     if (!target) return;
@@ -25,17 +25,17 @@ if (manthiraIntroVideo) {
     }
   };
   if (prefersReduced) {
-    manthiraIntroVideo.pause();
+    caseIntroVideo.pause();
   } else {
-    manthiraIntroVideo.addEventListener('ended', scrollToContent);
+    caseIntroVideo.addEventListener('ended', scrollToContent);
     setTimeout(scrollToContent, 4300);
   }
 
-  var manthiraReplayBtn = document.getElementById('manthiraReplayBtn');
-  if (manthiraReplayBtn) {
-    manthiraReplayBtn.addEventListener('click', function () {
-      manthiraIntroVideo.currentTime = 0;
-      manthiraIntroVideo.play();
+  var caseReplayBtn = document.getElementById('caseReplayBtn');
+  if (caseReplayBtn) {
+    caseReplayBtn.addEventListener('click', function () {
+      caseIntroVideo.currentTime = 0;
+      caseIntroVideo.play();
     });
   }
 }
@@ -55,6 +55,36 @@ if (siteHeaderEl && heroSentinel && 'IntersectionObserver' in window) {
   });
   headerCollapseObserver.observe(heroSentinel);
 }
+
+// Mobile hamburger for the new pill header (.site-header-v2 pages only --
+// fine-arts.html, animation-shorts.html, house-renders.html): toggles
+// .header-mobile-menu open/closed, closes on an outside click or on
+// picking a link.
+(function () {
+  var headerPill = document.querySelector('.site-header-v2 .header-pill');
+  var menuToggle = document.getElementById('headerMenuToggle');
+  var mobileMenu = document.getElementById('headerMobileMenu');
+  if (!headerPill || !menuToggle || !mobileMenu) return;
+
+  function closeMenu() {
+    headerPill.classList.remove('is-nav-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  menuToggle.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var isOpen = headerPill.classList.toggle('is-nav-open');
+    menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+
+  mobileMenu.addEventListener('click', function (e) {
+    if (e.target.closest('a')) closeMenu();
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!headerPill.contains(e.target)) closeMenu();
+  });
+})();
 
 // Theme toggle
 var themeToggle = document.getElementById('themeToggle');

@@ -3,10 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="../media/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../media/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../media/brand/favicon-192.png">
+  <link rel="apple-touch-icon" href="../media/brand/favicon-180.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#1A1511">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sanace">
+  <meta property="og:title" content="5 Degrees — Sanace">
+  <meta property="og:description" content="Sanjay K (Sanace) — Visual Designer. Animation · Storyboard · Pre-Vis. NID Ahmedabad alumnus.">
+  <meta property="og:image" content="https://sanace-website.vercel.app/media/brand/og-image.png">
+  <meta property="og:url" content="https://sanace-website.vercel.app/work/11.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="5 Degrees — Sanace">
+  <meta name="twitter:description" content="Sanjay K (Sanace) — Visual Designer. Animation · Storyboard · Pre-Vis. NID Ahmedabad alumnus.">
+  <meta name="twitter:image" content="https://sanace-website.vercel.app/media/brand/og-image.png">
   <title>5 Degrees — Sanace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <script>
     (function () {
@@ -21,15 +37,26 @@
   <header class="site-header">
     <div class="header-pill">
       <a href="../index.html" class="header-wordmark">Sanace</a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
-        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
-      </button>
-      <a href="../index.html#contact" class="header-contact-btn">
-        <span class="reveal-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-        </span>Contact Now
-      </a>
+      <nav class="header-nav" aria-label="Section">
+        <a href="../index.html#work" class="header-nav-link">Work</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+        </button>
+        <button class="header-menu-toggle" id="headerMenuToggle" aria-label="Toggle menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <a href="../index.html#contact" class="header-contact-btn">
+          <span class="reveal-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </span>Contact Now
+        </a>
+      </div>
+      <div class="header-mobile-menu" id="headerMobileMenu">
+        <a href="../index.html#work">Work</a>
+      </div>
     </div>
   </header>
 
@@ -51,11 +78,10 @@
       </div>
 
       <h2 class="case-heading reveal">About myself</h2>
-      <p class="project-body reveal">I'm from Coimbatore, and I've been drawing since I was old enough to scribble &mdash; taught early on by two teachers I owe a lot to, Mr. Padmarajan and Mr. Paruthi Gnanam, who's also the voice of Kizhan in this film. I always loved ecology, agriculture, and forests, and time spent around an environmental NGO called Osai back home gave me the spark to build a film around it. This project happened through NID's Ford Foundation Grant 2022, guided by Dr. Shilpa Das &mdash; she gave me the freedom to explore exactly what I had in mind, and this is what came out of it.</p>
+      <p class="project-body reveal">I'm from Coimbatore, drawing since I could hold a pencil. A love of ecology and agriculture — and time spent around an environmental NGO back home — gave me the spark for this film, built through NID's Ford Foundation Grant 2022 under Dr. Shilpa Das.</p>
 
       <h2 class="case-heading reveal">Idea for the film</h2>
-      <p class="project-body reveal">Climate change is a natural process, but we've become one of its biggest accelerants &mdash; and one of the outcomes that worries me most is what it does to agriculture. Farming is one of the activities that built human civilization in the first place, and current climate trends are already making it harder to sustain. I wanted to sit with a hypothetical: what happens if we don't just struggle with agriculture, but actually lose the knowledge of it entirely, and a civilization has to try to rebuild farming from scratch in a new normal.</p>
-      <p class="project-body reveal">The number in the title is real: studies project 1.5&deg;C more warming by 2030, and 3.5&ndash;8&deg;C by 2100. This film is set at the point Earth's average temperature crosses 5&deg;C above baseline &mdash; the threshold past which most ecosystems stop functioning. I wanted to explore what the loss of agriculture does to a civilization at that point, partly to shift perspective on the issue we're already facing now, and partly for myself &mdash; seeing it this way helped me understand the past a little better and think harder about the future.</p>
+      <p class="project-body reveal">The number in the title is real: studies project 5&deg;C of warming by 2100, the threshold past which most ecosystems stop functioning. I wanted to explore what happens if a civilization doesn't just struggle with agriculture at that point, but loses the knowledge of it entirely — and has to rebuild farming from scratch.</p>
 
       <h2 class="case-heading reveal">Story</h2>
       <p class="project-body reveal">In the future, leftover humans on Earth completely lose the knowledge of agriculture as a result of climate change over centuries. Kizhan, a senior research scientist, on his way to reinvent the ancestral way of farming, discovers the descendants of a farming community alive in the most isolated part of the planet. He tries his best to gather support for his idea at his research institute, giving speeches at conferences, yet fails to earn people's trust. A young pilot, Velan, listens to one of Kizhan's speeches and decides to go looking for him years later. What Velan finds on that journey isn't what he expects.</p>
@@ -152,8 +178,7 @@ The scene of the moon morphs into the title card saying "5&deg;" with earth rota
       </div>
 
       <h2 class="case-heading reveal">Sound design &amp; music</h2>
-      <p class="project-body reveal">Sound design and music are by Amrit Balaji Kaliyapperumal. We went minimal by design &mdash; a soundscape meant to add a layer to the film non-diegetically rather than replicate reality. Since the story is essentially a journey, we leaned into a suspenseful, thriller-type approach, referencing outer-space sound design for the score. Voiceover for Kizhan is by Mr. Paruthi Gnanam, my art teacher &mdash; I wanted a voice with quiet confidence and a dry, simple texture, which suited the character well.</p>
-      <p class="project-body reveal">To keep communication clear with Amrit, I wrote a full scene-by-scene sound script. An excerpt, from Velan's landing at the campsite:</p>
+      <p class="project-body reveal">Sound and score by Amrit Balaji Kaliyapperumal &mdash; minimal by design, leaning into a suspenseful, outer-space-referenced register for a story that's essentially a journey. Kizhan's voice is Mr. Paruthi Gnanam, my art teacher, cast for its quiet, dry confidence.</p>
       <div class="script-excerpt reveal">Fast winds blowing with highs and lows in volume
 Plane thrusters sound increases in distance
 Dust particles lifting above the ground and hitting the metal body of plane sound in distance
@@ -162,32 +187,24 @@ Door opening with air pressure release
 Velan jumping off the plane, walking on sandy floor</div>
 
       <h2 class="case-heading reveal">Process</h2>
-      <p class="project-body reveal">Going full 3D came out of my experience on earlier classroom projects &mdash; "Madan and Family" with Neelesh Ram S, and a 3D course in my 7th semester &mdash; and the treatment idea borrows from another classroom project, "the Robot," in trying for that same surreal-visuals style.</p>
-      <p class="project-body reveal">For environments, I used a hybrid of solid 3D geometry and image planes to fake depth &mdash; treating environment images by their materials with height and normal maps, a technique I picked up from 3D artist Ian Hubert. For grass, that meant faking height/normal maps on image planes driven through a particle-hair system, instead of modeling every blade. It took a lot of trial and error to find a workflow that didn't overload the system while still holding up visually.</p>
-      <p class="project-body reveal">Character animation mostly used Non-Linear Animation (NLA) &mdash; a game-industry-standard workflow where individual animation clips sit on layered strips you can combine and tweak later, similar to how you'd work in Photoshop's layers. The Graph Editor did most of the heavy lifting for timing and spacing once a lot of bones were involved.</p>
-      <p class="project-body reveal">For materials, I leaned on a low-fidelity, vectorized-image look &mdash; converting real photos into vector art in Illustrator to get a hand-drawn feel instead of straight photorealism. For the cave especially, I built a master material in Blender's node editor that could drive several different tree/plant variations (trunks, leaves, flowers, grasses, creepers) off one shared setup combined with a particle system &mdash; a much cheaper way to fill a natural environment with variation than modeling every plant type separately, and a technique borrowed from how games handle vegetation at scale.</p>
-      <p class="project-body reveal">Background-crowd characters came from Mixamo's free character library; a few others (the group practicing agriculture in the cave) were reused from an earlier project of mine.</p>
+      <p class="project-body reveal">Full 3D, built on a hybrid of solid geometry and image planes for environments &mdash; height/normal-mapped materials (a technique from 3D artist Ian Hubert), particle-hair grass instead of modeled blades, and a single master shader driving every plant variation in the cave off one node setup. Character animation ran on NLA strips with the Graph Editor doing the heavy lifting on timing; materials leaned on vectorized photos in Illustrator for a hand-drawn look over straight photorealism.</p>
 
-      <h2 class="case-heading reveal">My learnings</h2>
-      <p class="project-body reveal">The biggest takeaway: everything is a process, nothing is perfect until the process is complete, and the process never really stops. I was hard on myself early on trying to finish things in strict order &mdash; environment before shots and cameras, models before animation &mdash; when it turned out to be far more efficient to move on several fronts at once. I also went in with only a rough understanding of Blender, and had to unlearn a lot along the way, leaning on friends for help until it started feeling comfortable.</p>
-      <p class="project-body reveal">I loved the environment and lighting work most &mdash; the opening sequence, getting the small fly's lighting to sit right, taught me how much of a virtual world's mood comes down to just that. I also learned the hard way that I tend to overload myself early and burn out by the end; time management was a real problem throughout, since I was often figuring things out as I went rather than planning ahead. It wasn't an easy project to carry mostly solo &mdash; a lot of distinct skill departments to switch between &mdash; but I enjoyed almost every part of building this world.</p>
+      <blockquote class="case-quote reveal">&#8220;Everything is a process, nothing is perfect until the process is complete &mdash; and the process never really stops.&#8221;</blockquote>
+      <p class="project-body reveal">I went in with only a rough grip on Blender and learned most of it mid-build. The environment and lighting work taught me the most &mdash; how much of a world's mood comes down to just that.</p>
 
       <h2 class="case-heading reveal">Tools</h2>
-      <ul class="project-body reveal">
-        <li>Blender &mdash; modelling, animation, rendering</li>
-        <li>Adobe Creative Suite, Krita, Infinite Painter</li>
-        <li>Figma for documentation, PureRef for reference boards</li>
-        <li>Textures.com &amp; AmbientCG for textures, Blender Market &amp; Sketchfab for models</li>
-        <li>Freepik &amp; Adobe Stock for images, Pixabay &amp; Freesound for sound</li>
-        <li>Adobe Mixamo for background characters</li>
+      <ul class="tool-tags reveal">
+        <li>Blender</li>
+        <li>Adobe Creative Suite</li>
+        <li>Krita</li>
+        <li>Figma</li>
+        <li>PureRef</li>
+        <li>Mixamo</li>
+        <li>Sketchfab</li>
       </ul>
 
       <h2 class="case-heading reveal">Acknowledgement</h2>
-      <p class="project-body reveal">The project took about 15 months, May 2022 to August 2023, and it was a real roller coaster &mdash; a lot of research and enthusiasm early on, a rough patch in the middle where I had to take a prolonged break for a back injury and just wasn't able to work, and a hard pull back to motivation afterward. My parents, friends, and well-wishers got me through that stretch, and looking back, the whole 15 months taught me more about process, discipline, and honesty than almost anything else at NID.</p>
-      <p class="project-body reveal">Rigging was done by Neelesh Ram S, my batchmate, using Blender's Rigify tool. Prasanna Srikanth's likeness shaped Velan's design. Dr. Shilpa Das guided the project throughout and made the sponsorship possible in the first place. Amrit Balaji Kaliyapperumal built the sound design and score, and Paruthi Gnanam &mdash; my art teacher since childhood &mdash; voiced Kizhan. Prabagaran and Haritha SI helped with early story and ideation discussions, and Deenadayalan C, Prasanna Srikanth, Thiru Vignesh, Prajaktha Hardikar, and Sruthi Ganesh gave feedback along the way. None of this happens without my family, either &mdash; my mother Hema, my father Krishna Bharathi, and my grandmother Dhanalakshmi stood by all of it, even when it took far longer than any of us expected.</p>
-
-      <h2 class="case-heading reveal">Bibliography</h2>
-      <p class="project-body reveal">Climate science references from The Conversation, NOAA, BBC, Scientific American, and the World Resources Institute; research on G. Nammazhvar's life and work; visual development references from Britannica and Sciencing; and several CC-licensed base models and assets from Sketchfab used in early exploration.</p>
+      <p class="project-body reveal">15 months, May 2022 to August 2023, including a prolonged break for a back injury partway through. Rigging by batchmate Neelesh Ram S; Dr. Shilpa Das guided the project throughout. Thanks also to Amrit Balaji Kaliyapperumal, Paruthi Gnanam, and my family &mdash; Hema, Krishna Bharathi, and Dhanalakshmi &mdash; for seeing it through to the end with me.</p>
 
       <a href="../index.html#work" class="pill-btn pill-btn-outline">&larr; Back to Selected Work</a>
     </section>
@@ -198,12 +215,6 @@ Velan jumping off the plane, walking on sandy floor</div>
     <ul class="site-footer-socials">
       <li><a href="https://linkedin.com/in/snjyace" target="_blank" rel="noopener noreferrer" class="social-text-link">
         <span class="reveal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span>linkedin.com/in/snjyace
-      </a></li>
-      <li><a href="https://instagram.com/_s_n_j_y_" target="_blank" rel="noopener noreferrer" class="social-text-link">
-        <span class="reveal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span>instagram.com/_s_n_j_y_
-      </a></li>
-      <li><a href="https://www.artstation.com/snjy_ace" target="_blank" rel="noopener noreferrer" class="social-text-link">
-        <span class="reveal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 17.723l2.027 3.505h.001a2.424 2.424 0 0 0 2.164 1.333h13.457l-2.792-4.838H0zm24 .025c0-.484-.143-.935-.388-1.314L15.728 2.728a2.424 2.424 0 0 0-2.142-1.289H9.419L21.598 22.54l1.92-3.325c.378-.637.482-.919.482-1.467zm-11.129-3.462L7.428 4.858l-5.444 9.428h10.887z"/></svg></span>artstation.com/snjy_ace
       </a></li>
       <li><a href="#" class="social-text-link" id="backToTop">
         <span class="reveal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></span>Back to top

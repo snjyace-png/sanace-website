@@ -25,6 +25,55 @@ if (themeToggle) {
   });
 }
 
+// Header pill collapse past the hero (mirrors v1's hero-sentinel technique,
+// v1/css/style.css): observing a 1px marker right after the hero crosses the
+// viewport's top edge at exactly the right moment, unlike observing the hero
+// itself.
+(function () {
+  var headerPill = document.querySelector('.header-pill');
+  var heroSentinel = document.querySelector('.hero-sentinel');
+  if (!headerPill || !heroSentinel || !('IntersectionObserver' in window)) return;
+
+  var headerCollapseObserver = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        headerPill.classList.toggle('is-collapsed', entry.boundingClientRect.top < 0);
+      });
+    },
+    { threshold: 0 }
+  );
+  headerCollapseObserver.observe(heroSentinel);
+})();
+
+// Mobile hamburger: toggles .header-mobile-menu open/closed, closes on an
+// outside click or on picking a link (so it doesn't linger after navigating
+// to a same-page anchor).
+(function () {
+  var headerPill = document.querySelector('.header-pill');
+  var menuToggle = document.getElementById('headerMenuToggle');
+  var mobileMenu = document.getElementById('headerMobileMenu');
+  if (!headerPill || !menuToggle || !mobileMenu) return;
+
+  function closeMenu() {
+    headerPill.classList.remove('is-nav-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  menuToggle.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var isOpen = headerPill.classList.toggle('is-nav-open');
+    menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+
+  mobileMenu.addEventListener('click', function (e) {
+    if (e.target.closest('a')) closeMenu();
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!headerPill.contains(e.target)) closeMenu();
+  });
+})();
+
 // Magnetic hover (same mechanism as v1's .pill-btn, css/style.css) --
 // every clickable button/link in v2 pulls slightly toward the cursor.
 if (!prefersReduced && window.matchMedia('(pointer: fine)').matches) {
@@ -46,9 +95,9 @@ if (!prefersReduced && window.matchMedia('(pointer: fine)').matches) {
   applyMagnetic('.header-contact-btn, .header-wordmark, .btn-primary, .pill-btn', 8);
   applyMagnetic('.card-link, .case-related-item, .storyboard-item, .storyboard-stack', 6, 'translateY(-4px)');
   applyMagnetic('.theme-toggle', 5);
-  applyMagnetic('.feed-filter-btn', 5);
   applyMagnetic('.hero-link, .section-marker a', 6);
   applyMagnetic('.social-text-link', 6, 'translateY(-3px)');
+  applyMagnetic('.contact-cta-icon', 8);
 }
 
 // Measure each hero-name flip-letter's actual "old"/"new" glyph widths,
@@ -149,104 +198,94 @@ window.addEventListener('resize', measureFlipLetters);
   }
 })();
 
-// Feed filter tabs + sliding underline
-var feedGrid = document.getElementById('feedGrid');
-var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.feed-filter-btn'));
-var underline = document.querySelector('.feed-filter-underline');
+// Randomize project card order on every load. Re-assigns --i (the sticky
+// stack z-index) to match the new order so cards still pile correctly.
+(function () {
+  var grid = document.getElementById('feedGrid');
+  if (!grid) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.project-card'));
+  if (cards.length < 2) return;
 
-function moveUnderline(btn) {
-  if (!underline || !btn) return;
-  underline.style.width = btn.offsetWidth + 'px';
-  underline.style.transform = 'translateX(' + btn.offsetLeft + 'px)';
-}
+  for (var i = cards.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = cards[i];
+    cards[i] = cards[j];
+    cards[j] = tmp;
+  }
 
-function setFilter(value, btn) {
-  filterBtns.forEach(function (b) {
-    b.classList.toggle('is-active', b === btn);
+  cards.forEach(function (card, index) {
+    card.style.setProperty('--i', index + 1);
+    grid.appendChild(card);
   });
-  moveUnderline(btn);
+})();
 
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.card-wrap'));
-  cards.forEach(function (card) {
-    var type = card.getAttribute('data-type');
-    card.hidden = !(value === 'all' || type === value);
-  });
-  layoutBento();
-}
-
-filterBtns.forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    setFilter(btn.getAttribute('data-filter-value'), btn);
-  });
-});
-
-var activeBtn = document.querySelector('.feed-filter-btn.is-active');
-if (activeBtn) {
-  requestAnimationFrame(function () { moveUnderline(activeBtn); });
-}
-window.addEventListener('resize', function () {
-  var current = document.querySelector('.feed-filter-btn.is-active');
-  if (current) moveUnderline(current);
-});
-
-// Bento grid: row-span per card computed from its real aspect ratio,
-// same technique as the Fine Arts gallery (css/style.css .fine-art-grid).
-function layoutBento() {
-  if (!feedGrid) return;
-  var gridStyles = getComputedStyle(feedGrid);
-  var rowUnit = parseFloat(gridStyles.gridAutoRows);
-  var gap = parseFloat(gridStyles.rowGap || gridStyles.gap) || 0;
-
-  Array.prototype.slice.call(feedGrid.querySelectorAll('.card-wrap')).forEach(function (card) {
-    if (card.hidden) return;
-    var aspect = parseFloat(card.getAttribute('data-aspect')) || 1;
-    var rect = card.getBoundingClientRect();
-    if (!rect.width) return;
-    var renderedHeight = rect.width / aspect;
-    var rowSpan = Math.max(1, Math.ceil((renderedHeight + gap) / (rowUnit + gap)));
-    card.style.gridRowEnd = 'span ' + rowSpan;
-  });
-}
-
-layoutBento();
-var bentoResizeTimer;
-window.addEventListener('resize', function () {
-  clearTimeout(bentoResizeTimer);
-  bentoResizeTimer = setTimeout(layoutBento, 150);
-});
-
-// Card entrance animation (rise-in once, first time scrolled into view)
+// Project card entrance animation (rise-in once, first time scrolled into view)
 if (!prefersReduced && 'IntersectionObserver' in window) {
-  var cardObserver = new IntersectionObserver(
+  var projectRowObserver = new IntersectionObserver(
     function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
-          cardObserver.unobserve(entry.target);
+          projectRowObserver.unobserve(entry.target);
         }
       });
     },
     { threshold: 0.15 }
   );
-  document.querySelectorAll('.card-wrap').forEach(function (el) {
-    cardObserver.observe(el);
+  document.querySelectorAll('.project-card').forEach(function (el) {
+    projectRowObserver.observe(el);
   });
 } else {
-  document.querySelectorAll('.card-wrap').forEach(function (el) {
+  document.querySelectorAll('.project-card').forEach(function (el) {
     el.classList.add('is-visible');
   });
 }
 
-// LQIP crossfade: fade out the blurred placeholder once the real image loads
-document.querySelectorAll('.card-img').forEach(function (img) {
-  if (img.complete && img.naturalWidth > 0) {
-    img.classList.add('is-loaded');
-  } else {
-    img.addEventListener('load', function () {
-      img.classList.add('is-loaded');
+// Contact CTA icons: clicking copies the number/email to the clipboard by
+// default and shows a small popup with an explicit button to actually open
+// WhatsApp/Mail, rather than redirecting immediately.
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('.contact-cta-item'));
+  if (!items.length) return;
+
+  function closeAllPopups(except) {
+    items.forEach(function (item) {
+      var popup = item.querySelector('.contact-cta-popup');
+      if (popup && popup !== except) popup.classList.remove('is-visible');
     });
   }
-});
+
+  items.forEach(function (item) {
+    var link = item.querySelector('.contact-cta-icon');
+    var popup = item.querySelector('.contact-cta-popup');
+    var redirectBtn = item.querySelector('.contact-cta-popup-btn');
+    if (!link || !popup || !redirectBtn) return;
+
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      closeAllPopups(popup);
+      var copyValue = link.getAttribute('data-copy');
+      if (copyValue && navigator.clipboard) {
+        navigator.clipboard.writeText(copyValue).catch(function () {});
+      }
+      popup.classList.add('is-visible');
+    });
+
+    redirectBtn.addEventListener('click', function () {
+      var redirect = link.getAttribute('data-redirect');
+      popup.classList.remove('is-visible');
+      if (link.target === '_blank') {
+        window.open(redirect, '_blank', 'noopener');
+      } else {
+        window.location.href = redirect;
+      }
+    });
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.contact-cta-item')) closeAllPopups();
+  });
+})();
 
 // Progressive reveal: message -> name -> contact method -> submit
 (function () {

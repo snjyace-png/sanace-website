@@ -1,7 +1,9 @@
 :root {
-  --cream: #F6F1E7;
-  --ink: #171310;
-  --tiger: #E85D04;
+  --cream: #FFFFFF;
+  --ink: #1A1511;
+  --tiger: #F7B500;
+  --tiger-alt: #F8B517;
+  --tiger-highlight: #FCCF05;
 
   --bg: var(--cream);
   --text: var(--ink);
@@ -13,19 +15,19 @@
   --grain-opacity: 0.035;
   --weave-opacity: 5%;
   --weave-color: color-mix(in srgb, var(--text) var(--weave-opacity), transparent);
-  /* Tiger orange at ~3:1 on Cream fails 4.5:1 for text; darken for text use.
+  /* Amber at ~1.6:1 on white fails 4.5:1 for text; darken for text use.
      On the dark theme's near-black bg, plain --tiger already clears 4.5:1. */
   --tiger-text: color-mix(in srgb, var(--tiger) 70%, black);
 
-  --font-display: "Archivo", sans-serif;
-  --font-body: "Inter", sans-serif;
+  --font-display: "Fraunces", serif;
+  --font-body: "Montserrat", sans-serif;
 }
 
 :root[data-theme="dark"] {
-  --bg: #14110D;
+  --bg: #1A1511;
   --text: var(--cream);
   --text-muted: color-mix(in srgb, var(--cream) 55%, transparent);
-  --surface: color-mix(in srgb, var(--cream) 8%, #14110D);
+  --surface: color-mix(in srgb, var(--cream) 8%, #1A1511);
   --border: color-mix(in srgb, var(--cream) 16%, transparent);
   --grid-minor: color-mix(in srgb, var(--cream) 3.5%, transparent);
   --grid-major: color-mix(in srgb, var(--cream) 7%, transparent);
@@ -573,8 +575,8 @@ section::after {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 200'%3E%3Ctext x='500' y='155' font-family='Archivo, sans-serif' font-weight='900' font-size='190' letter-spacing='-8' text-anchor='middle' fill='white'%3ESANACE%3C/text%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 200'%3E%3Ctext x='500' y='155' font-family='Archivo, sans-serif' font-weight='900' font-size='190' letter-spacing='-8' text-anchor='middle' fill='white'%3ESANACE%3C/text%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 200'%3E%3Ctext x='500' y='155' font-family='Fraunces, serif' font-weight='900' font-size='190' letter-spacing='-8' text-anchor='middle' fill='white'%3ESANACE%3C/text%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 200'%3E%3Ctext x='500' y='155' font-family='Fraunces, serif' font-weight='900' font-size='190' letter-spacing='-8' text-anchor='middle' fill='white'%3ESANACE%3C/text%3E%3C/svg%3E");
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
@@ -1168,6 +1170,9 @@ section::after {
 .project-detail {
   position: static;
   padding-top: clamp(6rem, 10vw, 8rem);
+  max-width: 56rem;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .project-detail .section-marker a {
@@ -1203,7 +1208,7 @@ section::after {
   margin-bottom: clamp(2rem, 5vw, 3rem);
 }
 
-/* Deep case study pages (e.g. work/01.html -- MANTHIRA) */
+/* Deep case study pages (e.g. work/01.html -- the feature-film case study) */
 
 .case-lead {
   font-size: clamp(1.05rem, 1.4vw, 1.3rem);
@@ -1383,7 +1388,7 @@ section::after {
   margin-bottom: 1rem;
 }
 
-/* Centered case-study column (MANTHIRA) -- the column itself stays centered
+/* Centered case-study column (the feature-film case study) -- the column itself stays centered
    on wide screens rather than hugging the left edge, but body copy reads
    left-aligned (centered multi-line paragraphs are harder to read) -- only
    display elements (title/lead/headings) are actually center-aligned text.
@@ -1521,7 +1526,7 @@ section::after {
   color: #050505;
 }
 
-/* MANTHIRA's request-access form reuses the homepage's .contact-form as-is
+/* The feature-film case study's request-access form reuses the homepage's .contact-form as-is
    (same markup, same js/script.js handlers) -- just centered and reaccented
    in gold/teal to match the rest of this page instead of the default orange. */
 .case-noir .contact-form {
@@ -1582,7 +1587,7 @@ section::after {
   background-color: var(--case-ruby);
 }
 
-/* Cinematic theme, scoped to one case study page (MANTHIRA) -- matches the
+/* Cinematic theme, scoped to one case study page (the feature-film case study) -- matches the
    film's own title card rather than the site's usual cream/tiger look, but
    still responds to the site-wide light/dark toggle like every other page.
    Overriding the shared --bg/--text/etc custom properties here means every
@@ -1680,7 +1685,7 @@ section::after {
   background-color: var(--case-teal);
 }
 
-/* Cinematic video intro for the MANTHIRA case study, own sibling section
+/* Cinematic video intro for the feature-film case study, own sibling section
    before .project-detail. Opts out of main > section's sticky scroll-stack
    (position: relative instead of the inherited sticky) -- this page is a
    simple play-through-then-scroll, not a pinned/stacking effect. */
@@ -1736,23 +1741,11 @@ section::after {
 
 .fine-art-grid {
   display: grid;
-  grid-template-columns: repeat(1, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   grid-auto-rows: 10px;
   grid-auto-flow: dense;
   gap: 1.25rem;
   margin-top: 2rem;
-}
-
-@media (min-width: 640px) {
-  .fine-art-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (min-width: 1000px) {
-  .fine-art-grid { grid-template-columns: repeat(3, 1fr); }
-}
-
-@media (min-width: 1400px) {
-  .fine-art-grid { grid-template-columns: repeat(4, 1fr); }
 }
 
 .fine-art-item {
@@ -1790,6 +1783,66 @@ section::after {
   cursor: pointer;
 }
 
+/* House Render gallery (house-renders.html) -- same bento-grid mechanics
+   as Fine Arts, renamed for this page. */
+.house-render-page {
+  position: static;
+  padding-top: clamp(6rem, 10vw, 8rem);
+}
+
+.house-render-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  grid-auto-rows: 10px;
+  grid-auto-flow: dense;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 640px) {
+  .house-render-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1000px) {
+  .house-render-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 1400px) {
+  .house-render-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.house-render-item {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.house-render-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.house-render-item-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.5rem 0.9rem 0.6rem;
+  font-size: 0.85rem;
+  color: #fff;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent);
+}
+
+.house-render-empty {
+  color: var(--text-muted);
+  margin-top: 1.5rem;
+}
+
 /* Animation Shorts gallery (animation-shorts.html) -- same bento grid
    system as Fine Arts, but tiles are silently autoplaying video loops
    instead of images. */
@@ -1809,14 +1862,6 @@ section::after {
 
 @media (min-width: 640px) {
   .anim-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (min-width: 1000px) {
-  .anim-grid { grid-template-columns: repeat(3, 1fr); }
-}
-
-@media (min-width: 1400px) {
-  .anim-grid { grid-template-columns: repeat(4, 1fr); }
 }
 
 .anim-item {
@@ -1926,6 +1971,15 @@ section::after {
   max-height: 85vh;
   object-fit: contain;
   border-radius: 0.5rem;
+}
+
+/* Non-fine-art lightboxes (animation shorts, house renders) zoom to ~75% of
+   the screen instead of near-fullscreen -- the fine-art lightbox
+   (#fineArtLightbox) keeps its original near-fullscreen sizing. */
+.lightbox:not(#fineArtLightbox) .lightbox-image,
+.lightbox:not(#fineArtLightbox) .lightbox-video {
+  max-width: 75vw;
+  max-height: 75vh;
 }
 
 .lightbox-details {
@@ -2224,3 +2278,192 @@ section::after {
   }
 }
 
+
+/* ==========================================================================
+   New pill header (ported from the root site's css/style.css), used on
+   project pages that link back to the new homepage -- fine-arts.html,
+   animation-shorts.html, house-renders.html. A separate wrapper class
+   (.site-header-v2) rather than reusing .site-header, since that class is
+   a 3-column CSS grid here for v1/index.html's own original header and
+   would otherwise conflict with the new flex-based pill layout.
+   ========================================================================== */
+
+.site-header-v2 {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem 1.5rem 0;
+}
+
+@media (min-width: 1024px) {
+  .site-header-v2 { padding: 2rem 6.25rem 0; }
+}
+
+.site-header-v2 .header-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-radius: 999px;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 24px -14px color-mix(in srgb, var(--text) 22%, transparent);
+  padding: 0.4rem 0.4rem 0.4rem 0.85rem;
+  max-width: calc(100vw - 2rem);
+}
+
+@media (min-width: 480px) {
+  .site-header-v2 .header-pill {
+    gap: 1.5rem;
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
+  }
+}
+
+.site-header-v2 .header-wordmark {
+  display: inline-block;
+  flex-shrink: 0;
+  max-width: none;
+  opacity: 1;
+  overflow: visible;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+@media (min-width: 480px) {
+  .site-header-v2 .header-wordmark { font-size: 1.2rem; }
+}
+
+.site-header-v2 .header-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 16rem;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+@media (max-width: 40rem) {
+  .site-header-v2 .header-nav { display: none; }
+}
+
+.site-header-v2 .header-nav-link {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.site-header-v2 .header-nav-link:hover { color: var(--tiger); }
+
+.site-header-v2 .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+@media (min-width: 480px) {
+  .site-header-v2 .header-actions { gap: 0.75rem; }
+}
+
+.site-header-v2 .theme-toggle {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--border);
+}
+
+.site-header-v2 .header-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--text) 35%, transparent);
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.site-header-v2 .header-menu-toggle svg { width: 16px; height: 16px; display: block; }
+
+.site-header-v2 .header-menu-toggle:hover {
+  border-color: var(--tiger);
+  color: var(--tiger);
+}
+
+@media (max-width: 40rem) {
+  .site-header-v2 .header-menu-toggle { display: flex; }
+}
+
+.site-header-v2 .header-mobile-menu {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: none;
+  flex-direction: column;
+  gap: 0.15rem;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  padding: 0.5rem;
+  box-shadow: 0 8px 24px -14px color-mix(in srgb, var(--text) 22%, transparent);
+}
+
+.site-header-v2 .header-pill.is-nav-open .header-mobile-menu { display: flex; }
+
+.site-header-v2 .header-mobile-menu a {
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.site-header-v2 .header-mobile-menu a:hover {
+  color: var(--tiger);
+  background-color: color-mix(in srgb, var(--text) 6%, transparent);
+}
+
+.site-header-v2 .header-contact-btn {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  background-color: var(--text);
+  color: var(--bg);
+  font-size: 0.74rem;
+  font-weight: 600;
+  border: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+@media (min-width: 480px) {
+  .site-header-v2 .header-contact-btn {
+    padding: 0.6rem 1.1rem;
+    font-size: 0.82rem;
+  }
+}
+
+.site-header-v2 .header-contact-btn:hover { background-color: var(--tiger); }
+
+.site-header-v2 .reveal-icon { display: inline-flex; width: 1em; height: 1em; }
+.site-header-v2 .reveal-icon svg { width: 1em; height: 1em; display: block; }

@@ -15,20 +15,22 @@
 }
 
 :root {
-  --c-bg: oklch(99% 0 0);
-  --c-text: oklch(12% 0 0);
-  --c-muted: oklch(45% 0 0);
-  --c-border: oklch(12% 0 0 / 0.12);
-  --c-accent: oklch(58% 0.19 45);
+  --c-bg: #FFFFFF;
+  --c-text: #1A1511;
+  --c-muted: color-mix(in oklch, #1A1511 55%, transparent);
+  --c-border: color-mix(in oklch, #1A1511 12%, transparent);
+  --c-accent: #F7B500;
+  --c-accent-alt: #F8B517;
+  --c-accent-highlight: #FCCF05;
 
-  --c-dark-bg: oklch(10% 0 0);
-  --c-dark-text: oklch(97% 0 0);
-  --c-dark-muted: oklch(65% 0 0);
-  --c-dark-border: oklch(97% 0 0 / 0.16);
-  --c-dark-accent: oklch(70% 0.17 45);
+  --c-dark-bg: #1A1511;
+  --c-dark-text: #F7F3ED;
+  --c-dark-muted: color-mix(in oklch, #F7F3ED 60%, transparent);
+  --c-dark-border: color-mix(in oklch, #F7F3ED 16%, transparent);
+  --c-dark-accent: #F7B500;
 
-  --font-display: "Montserrat", sans-serif;
-  --font-sans: "Inter", sans-serif;
+  --font-display: "Fraunces", serif;
+  --font-sans: "Montserrat", sans-serif;
 
   --dur-fast: 0.2s;
   --dur-base: 0.4s;
@@ -104,7 +106,7 @@ main {
   top: 0;
   z-index: 100;
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   max-width: 1440px;
   margin: 0 auto;
   padding: 1.5rem 1.5rem 0;
@@ -115,23 +117,162 @@ main {
 }
 
 .header-pill {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: space-between;
+  gap: 1rem;
   border-radius: 999px;
   background-color: var(--c-bg);
   border: 1px solid var(--c-border);
   box-shadow: 0 8px 24px -14px color-mix(in oklch, var(--c-text) 22%, transparent);
   padding: 0.4rem 0.4rem 0.4rem 0.85rem;
   max-width: calc(100vw - 2rem);
+  transition: padding 0.3s ease, gap 0.3s ease;
 }
 
 @media (min-width: 480px) {
   .header-pill {
-    gap: 0.75rem;
+    gap: 1.5rem;
     padding: 0.5rem 0.5rem 0.5rem 1rem;
   }
 }
+
+.header-pill.is-collapsed {
+  gap: 0.75rem;
+}
+
+@media (min-width: 480px) {
+  .header-pill.is-collapsed { gap: 0.75rem; }
+}
+
+/* Centered section nav -- hidden under ~640px (no room, and the
+   collapse/hover-expand trick below means nothing on touch anyway), and
+   collapsed to zero width once js/script.js marks the pill
+   .is-collapsed (scrolled past the hero sentinel), re-opening on hover
+   while collapsed via the plain CSS rule further down. */
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 16rem;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width 0.35s ease, opacity 0.25s ease;
+}
+
+@media (max-width: 40rem) {
+  .header-nav { display: none; }
+}
+
+.header-nav-link {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  transition: color var(--dur-fast) ease;
+}
+
+.header-nav-link:hover { color: var(--c-accent); }
+
+.header-pill.is-collapsed .header-nav {
+  max-width: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .header-pill.is-collapsed:hover .header-nav {
+    max-width: 16rem;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+:root.no-motion .header-nav { transition: none; }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+@media (min-width: 480px) {
+  .header-actions { gap: 0.75rem; }
+}
+
+/* Hamburger: only shown under the same breakpoint where .header-nav
+   hides, opening .header-mobile-menu (a dropdown card anchored to the
+   pill) in its place -- so the nav links are hidden but not lost on
+   mobile, just moved behind a tap instead of a hover. */
+.header-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklch, var(--c-text) 35%, transparent);
+  background: none;
+  color: var(--c-text);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.header-menu-toggle svg { width: 16px; height: 16px; display: block; }
+
+.header-menu-toggle:hover {
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+}
+
+@media (max-width: 40rem) {
+  .header-menu-toggle { display: flex; }
+}
+
+.header-mobile-menu {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: none;
+  flex-direction: column;
+  gap: 0.15rem;
+  background-color: var(--c-bg);
+  border: 1px solid var(--c-border);
+  border-radius: 1.25rem;
+  padding: 0.5rem;
+  box-shadow: 0 8px 24px -14px color-mix(in oklch, var(--c-text) 22%, transparent);
+}
+
+.header-pill.is-nav-open .header-mobile-menu {
+  display: flex;
+}
+
+.header-mobile-menu a {
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.header-mobile-menu a:hover {
+  color: var(--c-accent);
+  background-color: color-mix(in oklch, var(--c-text) 6%, transparent);
+}
+
+/* Sentinel sitting at the hero's bottom edge -- observed by js/script.js
+   to toggle .header-pill.is-collapsed at the right scroll position
+   (same technique as v1's .hero-sentinel, v1/css/style.css). */
+.hero-sentinel { height: 1px; }
 
 .header-wordmark {
   display: inline-block;
@@ -216,58 +357,116 @@ main {
   --c-text-inner: var(--c-text);
   --c-accent-inner: var(--c-accent);
   color: var(--c-text-inner);
-  max-width: 64rem;
+  max-width: 72rem;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.5rem;
 }
 
-@media (min-width: 720px) {
-  .sky-band__content {
-    grid-template-columns: 1.1fr 0.9fr;
-    align-items: center;
-    gap: 3rem;
-  }
+/* Exact layout match. The portrait is the literal exported asset
+   (media/hero-portrait-exact.png, from Website References/Site ref/Hero
+   section _ 10oct26.png) placed full-bleed across a stage locked to its
+   own 1920x1080 canvas, so its position needs no coordinate math at all.
+   Text sizes keep the font-scale ratios measured from the source design
+   file (Hi=288, i'm/Sanjay=320, tags=48) via `cqw` units so everything
+   scales together; text positions are measured against that same
+   1920x1080 frame. No entrance animation here (per request) -- only the
+   Sanjay/Sanace hover-roll remains. */
+.hero-exact {
+  position: relative;
+  aspect-ratio: 1920 / 1080;
+  width: 100%;
+  container-type: inline-size;
 }
 
-.hero-text { max-width: 28rem; }
+.hero-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  z-index: 1;
+}
+
+.hero-layer-top {
+  top: 16.7%;
+  align-items: flex-start;
+}
+
+.hero-layer-bottom {
+  top: 74.1%;
+  align-items: flex-start;
+  z-index: 3;
+}
+
+.hero-layer-name {
+  top: 39.8%;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+.hero-word {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.8rem, 15cqw, 4.8rem);
+  line-height: 0.9;
+  color: var(--c-text-inner);
+}
+
+/* "i'm" shares Sanjay's font-scale (320) in the source file, not Hi's
+   (288) -- the two top-row words are not actually the same size. */
+.hero-word-lg {
+  font-size: clamp(2rem, 16.7cqw, 5.3rem);
+}
+
+.hero-tags,
+.hero-role-right {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(0.8rem, 2.5cqw, 1.1rem);
+  line-height: 1.3;
+  color: var(--c-text-inner);
+}
+
+.hero-role-right { text-align: right; }
+
+.hero-role-right .hero-role-sub {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.5em;
+  color: var(--c-muted);
+}
 
 .hero-portrait {
-  display: flex;
-  justify-content: center;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  transform: translateY(-10%);
 }
 
 .hero-portrait img {
   display: block;
   width: 100%;
-  height: auto;
-  max-height: clamp(13rem, 55vw, 26rem);
+  height: 100%;
   object-fit: contain;
-  object-position: bottom;
 }
 
-/* Two portraits -- white outfit for the light theme, black outfit for
-   the dark theme. */
-.hero-portrait img.portrait-light { display: none; }
+.hero-portrait .hero-exact-dark { display: none; }
 
-:root[data-theme="dark"] .hero-portrait img.portrait-dark { display: none; }
-:root[data-theme="dark"] .hero-portrait img.portrait-light { display: block; }
+:root[data-theme="dark"] .hero-portrait .hero-exact-light { display: none; }
+:root[data-theme="dark"] .hero-portrait .hero-exact-dark { display: block; }
 
-.hero-top {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-/* Type scale: three tiers, each x1.6 the one below, mapped to information
-   hierarchy — identity (name) > context (role) > supporting text (base). */
+/* Giant name type, right-aligned to the same edge as "i'm" above it --
+   sitting behind the portrait, same font-scale as "i'm" (320 vs Hi's 288). */
 .hero-name {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(1.85rem, 1.1rem + 4vw, 2.56rem);
-  line-height: 1.1;
+  font-size: clamp(2rem, 16.7cqw, 5.3rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
   color: var(--c-accent-inner);
+  text-align: right;
   cursor: default;
 }
 
@@ -351,7 +550,8 @@ main {
 
 .hero-role {
   display: block;
-  font-size: clamp(1.15rem, 0.7rem + 2.5vw, 1.6rem);
+  margin-top: 0.5rem;
+  font-size: clamp(1.25rem, 0.7rem + 2.8vw, 1.8rem);
   line-height: 1.25;
   color: color-mix(in oklch, var(--c-text-inner) 75%, transparent);
 }
@@ -425,6 +625,10 @@ main {
 
 .hero-link:hover { color: var(--c-text-inner); }
 
+.hero-cta {
+  margin-top: 1.5rem;
+}
+
 /* Icon-reveal hover: an icon sits collapsed at zero width, then widens in
    alongside the label on hover. Shared by every button/CTA/link in v2 --
    hero links, the header's Contact button, footer socials + back-to-top. */
@@ -452,17 +656,71 @@ main {
 }
 
 /* ==========================================================================
-   Feed — bento grid, 2 columns, row-span sized by real aspect ratio
-   (same technique as the Fine Arts gallery in css/style.css)
+   Services — numbered list, script-to-screen order
+   ========================================================================== */
+
+#services {
+  text-align: center;
+}
+
+.services-list {
+  list-style: none;
+  text-align: left;
+  max-width: 44rem;
+  margin: 2.5rem auto 0;
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: 0 1.5rem;
+  align-items: baseline;
+  padding: clamp(1.25rem, 3vw, 1.75rem) 0;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.service-row:first-child {
+  border-top: 1px solid var(--c-border);
+}
+
+.service-num {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  color: var(--c-accent);
+  line-height: 1;
+}
+
+.service-content h3 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.05rem;
+  margin-bottom: 0.4rem;
+}
+
+.service-content p {
+  color: var(--c-muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 30rem) {
+  .service-row { grid-template-columns: 2.5rem 1fr; }
+}
+
+/* ==========================================================================
+   Projects — numbered cards, matching the Wix "Alex Turner" reference's
+   client-card structure (number + eyebrow + title + pill CTA, image below),
+   kept always-visible rather than the reference's click-to-expand, to stay
+   consistent with the site's visual-first direction.
    ========================================================================== */
 
 .feed-heading-row {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 1rem;
-  margin-bottom: 2rem;
 }
 
 .section-title {
@@ -471,225 +729,118 @@ main {
   font-size: 1.3rem;
 }
 
-.feed-filter {
-  position: relative;
+.projects-cards {
   display: flex;
+  flex-direction: column;
   gap: 1.5rem;
-  padding-bottom: 2px;
+  margin-top: 2rem;
+  max-width: 80%;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-.feed-filter-btn {
-  position: relative;
-  display: inline-block;
-  color: var(--c-muted);
-  background: none;
-  border: 0;
-  padding: 0 0 4px;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: color var(--dur-fast) ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.feed-filter-btn:hover,
-.feed-filter-btn.is-active {
-  color: var(--c-text);
-}
-
-.feed-filter-underline {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 1.5px;
-  width: 0;
-  background: var(--c-text);
-  border-radius: 1px;
-  transition: transform 0.35s var(--ease-out-sharp), width 0.35s var(--ease-out-sharp);
-}
-
-#feedGrid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-auto-rows: 10px;
-  grid-auto-flow: dense;
-  gap: 1rem;
-}
-
-@media (min-width: 1024px) {
-  #feedGrid { gap: 1.5rem; }
-}
-
-.card-wrap[hidden] { display: none; }
-
-.card-wrap {
+.project-card {
+  position: sticky;
+  top: 6rem;
+  z-index: var(--i);
+  background-color: var(--c-bg);
+  border: 1px solid var(--c-border);
+  border-radius: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  box-shadow: 0 -4px 24px -8px color-mix(in oklch, var(--c-text) 12%, transparent);
   opacity: 0;
-  transform: translateY(60px) scale(1.08);
-  filter: blur(6px);
+  transform: translateY(30px);
+  filter: blur(4px);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.card-wrap.is-visible {
-  animation: card-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+.project-card:hover {
+  border-color: var(--c-accent);
+  box-shadow: 0 12px 24px -12px color-mix(in oklch, var(--c-accent) 50%, transparent);
 }
 
-@keyframes card-rise {
+.project-card.is-visible {
+  animation: project-row-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+@keyframes project-row-rise {
   to { opacity: 1; transform: none; filter: blur(0); }
 }
 
-:root.no-motion .card-wrap {
+:root.no-motion .project-card {
   opacity: 1;
   transform: none;
   filter: none;
 }
 
-.card-link {
-  position: relative;
+.project-card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.project-card-heading {
+  min-width: 0;
+  flex: 1;
+}
+
+.project-eyebrow {
   display: block;
-  height: 100%;
-  border-radius: 1.5rem;
-  overflow: hidden;
-  background-color: var(--c-border);
-  outline: 1px solid var(--c-border);
-  outline-offset: 0;
-  box-shadow: 0 4px 16px -8px color-mix(in oklch, var(--c-text) 18%, transparent);
-  transition: box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), outline-width 0.25s var(--ease-out-back), outline-color 0.15s ease;
-}
-
-@supports (corner-shape: squircle) {
-  .card-link { corner-shape: squircle; border-radius: 2rem; }
-}
-
-.card-link:hover {
-  transform: translateY(-4px);
-  outline-width: 3px;
-  outline-color: var(--c-accent);
-  box-shadow: 0 12px 24px -8px color-mix(in oklch, var(--c-text) 20%, transparent);
-}
-
-.card-img-wrap {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-.card-img-lqip {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: blur(16px) grayscale(0.3);
-  transform: scale(1.1);
-  transition: opacity var(--dur-slow) ease;
-}
-
-.card-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: saturate(0.85) brightness(0.98);
-  opacity: 0;
-  transition: opacity var(--dur-slow) ease, transform 0.25s ease-out, filter 0.3s ease-out;
-}
-
-.card-img.is-loaded { opacity: 1; }
-.card-img.is-loaded + .card-img-lqip,
-.card-img-wrap.loaded .card-img-lqip { opacity: 0; }
-
-.card-link:hover .card-img { transform: scale(1.03); filter: saturate(1) brightness(1.02); }
-
-/* Image-less card (MANTHIRA — undisclosed) */
-.card-img-wrap.is-blank {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--c-border);
-}
-
-.card-img-wrap.is-blank span {
-  font-family: var(--font-display);
-  font-size: 0.85rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--c-muted);
-  text-align: center;
-  padding: 1rem;
+  margin-bottom: 0.2rem;
 }
 
-.pin-badge {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  width: 1.6rem;
-  height: 1.6rem;
-  border-radius: 999px;
-  background: var(--c-accent);
-  color: var(--c-bg);
+.project-card-heading h3 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.15rem;
   display: flex;
   align-items: center;
-  justify-content: center;
-  z-index: 3;
+  gap: 0.5rem;
 }
 
-.card-btn-zone {
-  position: absolute;
-  bottom: 0.4rem;
-  left: 0.4rem;
-  right: 0.4rem;
-  z-index: 3;
-  pointer-events: none;
+.project-featured {
+  color: var(--c-accent);
+  font-size: 0.5rem;
 }
 
-@media (hover: hover) {
-  .card-hover-btn {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.75rem 1.1rem;
-    border-radius: 1.1rem;
-    background: var(--c-accent);
-    color: var(--c-bg);
-    font-size: 0.9rem;
-    font-weight: 500;
-    opacity: 0;
-    transform: translateY(10px) scale(0.98);
-    filter: blur(6px);
-    transition: transform var(--dur-base) var(--ease-out-sharp), opacity 0.25s ease, filter 0.35s var(--ease-out-sharp);
-  }
-
-  .card-link:hover .card-hover-btn {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-  }
-
-  .btn-arrow {
-    display: inline-flex;
-    width: 1.1em;
-    height: 1.1em;
-  }
-
-  .card-caption { display: none; }
+.project-card-media {
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: 1rem;
+  overflow: hidden;
+  background-color: var(--c-border);
 }
 
-@media (hover: none) {
-  .card-btn-zone { display: none; }
+.project-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease-out, filter 0.3s ease-out;
+  filter: saturate(0.85) brightness(0.98);
+}
 
-  .card-caption {
-    display: flex;
-    margin-top: 0.6rem;
-    padding: 0 0.25rem;
-    font-size: 0.82rem;
-    color: var(--c-muted);
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-  }
+.project-card:hover .project-card-media img {
+  transform: scale(1.03);
+  filter: saturate(1) brightness(1.02);
+}
 
-  .card-caption-tag {
-    opacity: 0.75;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
+.project-tag {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--c-muted);
+}
+
+@media (max-width: 30rem) {
+  .project-card-header { flex-wrap: wrap; }
+  .projects-cards { max-width: 100%; }
 }
 
 /* ==========================================================================
@@ -704,6 +855,214 @@ main {
   color: var(--c-muted);
   max-width: 32rem;
   margin: 0.75rem auto 0;
+}
+
+/* Contact hero — adapted from the "Do you need a Designer?" reference still
+   (Website References/Site ref/videoframe_3291.png): portrait + faint giant
+   wordmark on one side, a two-tier headline + service chips + a one-line
+   statement on the other. */
+.contact-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  text-align: left;
+  margin-bottom: 3rem;
+}
+
+@media (min-width: 720px) {
+  .contact-hero {
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: end;
+    gap: 2.5rem;
+  }
+}
+
+.contact-hero-portrait {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.contact-watermark {
+  position: absolute;
+  top: -0.15em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3rem, 15vw, 7rem);
+  letter-spacing: -0.02em;
+  color: color-mix(in oklch, var(--c-text) 8%, transparent);
+  white-space: nowrap;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.contact-hero-portrait img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  max-height: clamp(14rem, 34vw, 20rem);
+  height: auto;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+.contact-hero-portrait img.portrait-light { display: none; }
+:root[data-theme="dark"] .contact-hero-portrait img.portrait-dark { display: none; }
+:root[data-theme="dark"] .contact-hero-portrait img.portrait-light { display: block; }
+
+.contact-eyebrow {
+  font-size: 0.95rem;
+  color: var(--c-muted);
+}
+
+.contact-headline {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2rem, 1rem + 5vw, 3.4rem);
+  line-height: 1.05;
+  margin-top: 0.2rem;
+  color: var(--c-accent);
+}
+
+.contact-chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  margin-top: 1.75rem;
+}
+
+.contact-chips li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.contact-chips svg {
+  width: 1.1em;
+  height: 1.1em;
+  color: var(--c-accent);
+  flex-shrink: 0;
+}
+
+.contact-chip-label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+  font-size: 0.85rem;
+  color: var(--c-muted);
+}
+
+.contact-chip-label strong {
+  color: var(--c-text);
+  font-weight: 700;
+}
+
+.contact-line {
+  margin-top: 1.75rem;
+  font-size: 1rem;
+  color: var(--c-muted);
+  line-height: 1.5;
+}
+
+/* Layout reference: Website References/Site ref/Contact section _ 10oct26.png
+   -- a bold centered statement with WhatsApp + email icon links beneath it,
+   now the section's entire content (the long form was removed). */
+.contact-cta-headline {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.6rem, 1rem + 3.2vw, 2.6rem);
+  line-height: 1.15;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.contact-cta-icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 2.5rem auto 0;
+}
+
+.contact-cta-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--c-border);
+  color: var(--c-text);
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.contact-cta-icon:hover {
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+}
+
+.contact-cta-icon svg { width: 1.6rem; height: 1.6rem; display: block; }
+
+.contact-cta-item {
+  position: relative;
+}
+
+.contact-cta-popup {
+  position: absolute;
+  bottom: calc(100% + 0.9rem);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  background-color: var(--c-text);
+  color: var(--c-bg);
+  padding: 0.55rem 0.6rem 0.55rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 20;
+}
+
+.contact-cta-popup::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--c-text);
+}
+
+.contact-cta-popup.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+.contact-cta-popup p {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.contact-cta-popup-btn {
+  background-color: var(--c-accent);
+  color: var(--c-bg);
+  border: none;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
 }
 
 .contact-form {
@@ -1020,6 +1379,23 @@ body > footer.site-footer { margin-top: 3rem; }
   margin-bottom: 1.4rem;
 }
 
+.tool-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  max-width: 42rem;
+  margin: 0 0 1.4rem;
+}
+
+.tool-tags li {
+  font-size: 0.78rem;
+  color: var(--c-muted);
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+}
+
 .script-excerpt {
   max-width: 42rem;
   margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
@@ -1036,14 +1412,17 @@ body > footer.site-footer { margin-top: 3rem; }
 
 /* Visual frames (case images, embedded video, the process-row grid) break
    out of the narrow 42rem reading column and scale with the viewport --
-   filling ~85% of screen width, up to a sensible cap so they don't blow
-   out on ultrawide displays -- rather than being capped to the text
-   column's width like the prose around them. */
+   filling ~85% of screen width, up to a cap matching the homepage project
+   card's own max-width (.projects-cards: 80% of main's ~1240px content
+   width at the 1440px main breakpoint = 992px = 62rem) -- the same visual
+   size as a project card, used as the universal cap across all project
+   pages, rather than being capped to the text column's width like the
+   prose around them. */
 .case-image,
 .project-media,
 .case-process-row {
-  width: min(85vw, 84rem);
-  max-width: min(85vw, 84rem);
+  width: min(85vw, 62rem);
+  max-width: min(85vw, 62rem);
   margin-top: 1.5rem;
   margin-bottom: 1.5rem;
   margin-left: 50%;
@@ -1085,7 +1464,7 @@ body > footer.site-footer { margin-top: 3rem; }
 
 .case-process-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr;
   gap: 1.1rem;
 }
 
@@ -1094,12 +1473,6 @@ body > footer.site-footer { margin-top: 3rem; }
   width: auto;
   max-width: none;
   transform: none;
-}
-
-.case-process-row.is-pair { grid-template-columns: repeat(2, 1fr); }
-
-@media (max-width: 40rem) {
-  .case-process-row { grid-template-columns: 1fr; }
 }
 
 .case-pipeline {
@@ -1181,14 +1554,11 @@ body > footer.site-footer { margin-top: 3rem; }
 
 .case-related-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr;
   gap: 1.5rem;
-  max-width: 56rem;
+  max-width: 36rem;
   margin: 0 auto clamp(1.5rem, 4vw, 2.5rem);
 }
-
-@media (max-width: 56rem) { .case-related-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 30rem) { .case-related-grid { grid-template-columns: 1fr; } }
 
 .case-related-item {
   display: block;
@@ -1288,13 +1658,13 @@ body > footer.site-footer { margin-top: 3rem; }
    point is showing the artwork itself. */
 .storyboard-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
   gap: 0.75rem;
   margin-top: 2rem;
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
 }
-
-@media (min-width: 640px) { .storyboard-grid { grid-template-columns: repeat(3, 1fr); } }
-@media (min-width: 1000px) { .storyboard-grid { grid-template-columns: repeat(4, 1fr); } }
 
 .storyboard-item {
   position: relative;
