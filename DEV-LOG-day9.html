@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanace — Dev Log — Day 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F6F1E7;
+    --ink: #171310;
+    --tiger: #E85D04;
+    --text-muted: color-mix(in srgb, var(--ink) 55%, transparent);
+    --surface: color-mix(in srgb, var(--ink) 6%, var(--cream));
+    --border: color-mix(in srgb, var(--ink) 12%, transparent);
+    --font-display: "Archivo", sans-serif;
+    --font-body: "Inter", sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    padding: clamp(2rem, 6vw, 5rem) clamp(1.5rem, 6vw, 6rem);
+    max-width: 46rem;
+    margin: 0 auto;
+  }
+  header {
+    margin-bottom: clamp(2.5rem, 6vw, 4rem);
+  }
+  .eyebrow {
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tiger);
+    margin-bottom: 0.75rem;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(2rem, 6vw, 3rem);
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+  }
+  .meta {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+  .meta strong {
+    color: var(--ink);
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.15rem;
+    margin-top: 2.25rem;
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  p {
+    margin-bottom: 0.9rem;
+  }
+  ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  li {
+    position: relative;
+    padding-left: 1.25rem;
+  }
+  li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--tiger);
+  }
+  .open-items li::before {
+    background-color: var(--text-muted);
+  }
+  .snippet-box {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: clamp(1.5rem, 5vw, 2.5rem);
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+  }
+  .snippet-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    align-self: flex-start;
+  }
+  .swatch-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+  }
+  .swatch {
+    width: 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    align-items: center;
+  }
+  .swatch-chip {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 0.6rem;
+    border: 1px solid var(--border);
+  }
+  .swatch-label {
+    font-size: 0.66rem;
+    font-family: monospace;
+    color: var(--text-muted);
+  }
+  .toc-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    justify-content: center;
+    font-size: 0.78rem;
+  }
+  .toc-chip {
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  footer {
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Sanace &middot; Dev Log &middot; Day 9</p>
+  <h1>Wednesday, 2 December 2026</h1>
+  <p class="meta"><strong>Hours worked:</strong> ~8h <span style="opacity:0.7">(covers the stretch since Day 8 — a full visual rebrand plus a second day of new pages and fixes)</span></p>
+</header>
+
+<p>Everything since Day 8 in one entry, since none of it had been logged yet: a full visual rebrand off a locked business-card design, a new homepage landing layout that got built, then deliberately cut back down, three new case-study pages, and a real crash bug that had been quietly leaving three pages blank.</p>
+
+<h2>Rebrand — business-card identity, sitewide</h2>
+<ul>
+  <li>Palette and type pulled directly from the locked business card PDF rather than eyeballed: amber <code>#F7B500</code> + ink <code>#1A1511</code>, Fraunces (display) + Montserrat (sans), replacing the old dark/tiger-orange theme everywhere</li>
+  <li>A reusable swirl-texture asset got extracted from the card's source Illustrator file (flattening nested transforms via the Illustrator MCP) and set up as <code>fill="currentColor"</code> + CSS mask, so one file can be tinted amber or ink depending on where it's used instead of needing separate colored copies</li>
+  <li>Favicon, OG image, and the contact section all got rebuilt around the same card artwork; QR code later removed from the contact card entirely on request — simpler single-column card now</li>
+  <li>As real design files started arriving (Header Pill, Footer Banner, two favicon passes), each one replaced an earlier CSS-approximated version with the real vector — real art beats CSS-guessed art every time it showed up</li>
+</ul>
+<div class="snippet-box">
+  <span class="snippet-label">Locked palette</span>
+  <div class="swatch-row">
+    <div class="swatch"><div class="swatch-chip" style="background-color:#F7B500;"></div><span class="swatch-label">amber</span></div>
+    <div class="swatch"><div class="swatch-chip" style="background-color:#1A1511;"></div><span class="swatch-label">ink</span></div>
+    <div class="swatch"><div class="swatch-chip" style="background-color:#FCCF05;"></div><span class="swatch-label">highlight</span></div>
+  </div>
+</div>
+
+<h2>Landing page — built big, then cut back down</h2>
+<ul>
+  <li>First pass rebuilt the whole homepage top-to-bottom to match a full "Landing Page" mockup: a personal "Hi, i'm Sanjay" intro with the Sanjay&rarr;Sanace hover-flip revived, a quote, a role tag, a "Storyboard / Animation / Pre-Vis" list, and the project grid turned into a horizontally fanned, shuffled card stack</li>
+  <li>Sanjay then asked for the opposite: strip it back to just the header pill and the project cards, with the entire mockup locked as one flat background image behind them. The hero text, contact card and footer all came back out</li>
+  <li>The mockup (11MB SVG, too big to ship as-is) got rasterized to a 240KB WebP; the project-card stack sits positioned by percentage into the one blank gap measured in that image, so it never drifts out of alignment with the artwork underneath it</li>
+  <li>Re-synced that background image at least twice more as the source SVG kept getting revised</li>
+  <li>Added a subtle parallax wobble on request — deliberately capped to a tight &plusmn;10px rather than true free-scroll parallax, since the card stack's position is pinned to a percentage of that same image and anything bigger would visibly separate the two</li>
+</ul>
+
+<h2>A real bug: three pages had been rendering blank</h2>
+<ul>
+  <li>Reports that ArchiVis "wasn't updating" turned out to be nothing to do with deploys or caching (both were checked thoroughly, including DNS/CDN layers, before concluding that) — v1's shared script.js called into <code>#localTime</code> unguarded, an element that only exists on v1's original homepage header</li>
+  <li>On any page using the newer pill header (house-renders, fine-arts, animation-shorts) that line threw immediately and silently killed the rest of the script — including the reveal-on-scroll observer that makes every section visible. All three pages had been sitting at <code>opacity:0</code> below the header, invisible, likely since they were built</li>
+  <li>Fixed with a simple null guard; also guarded the theme-toggle lookup for the same reason</li>
+</ul>
+
+<h2>ArchiVis — migrated off v1, onto the current template</h2>
+<ul>
+  <li>Rebuilt as <code>work/house-renders.html</code> on the same header/footer/case-study pattern every other project page uses, instead of v1's older design — homepage card repointed here, v1's own copy left alone since v1's own homepage still links to it internally</li>
+  <li>Added a "From plan to built" sequence (floor plan &rarr; 3D model &rarr; exterior render &rarr; entrance render &rarr; render-vs-built comparison &rarr; a site photo from the actual balcony) and a 36-second recap video — checked a second candidate video first and ruled it out since it turned out to be a screen recording of someone else's unrelated project, not this house</li>
+  <li>Final renders went into a new CSS-column masonry mode (<code>.is-masonry</code>) rather than a fixed grid, since they aren't a uniform aspect ratio</li>
+</ul>
+
+<h2>Two new case-study pages: a "Pitch Deck / Graphic Design" category</h2>
+<ul>
+  <li>Kudiyum Koothum: all 13 pitch-deck slides plus 11 of 12 cast &amp; crew slides (the 12th held back — it carried the director's personal phone/email, not Sanjay's), sharing one lightbox sequence so prev/next flows straight from one deck into the other</li>
+  <li>Flownetics: a 4-panel bi-fold brochure, same gallery pattern</li>
+  <li>Both reuse the existing storyboard-grid + lightbox component with a new <code>.is-gallery</code> grid mode, rather than building a new gallery system from scratch</li>
+</ul>
+
+<h2>Consistency pass</h2>
+<ul>
+  <li>Found and fixed a real layout bug across every case-study page: images had been breaking out of the 42rem text column to a wider, independently-centered width, so they shared a center axis with the prose but not a left edge — read as an offset/zigzag layout. Now everything sits at 100% of one shared column</li>
+  <li>Madan and Family's 129-shot storyboard switched from one narrow scrolling column to the same multi-column gallery grid, so the whole sequence is scannable at a glance</li>
+  <li>Removed a random-shuffle script that reshuffled the project-card order on every load — cards now stay in the order written in the markup</li>
+  <li>Project cards reordered (ArchiVis first, then today's new/edited pages, then the rest as before) and sized up slightly on desktop only</li>
+</ul>
+
+<div class="snippet-box">
+  <span class="snippet-label">Homepage card order, top to bottom</span>
+  <div class="toc-row">
+    <span class="toc-chip">ArchiVis</span>
+    <span class="toc-chip">Kudiyum Koothum</span>
+    <span class="toc-chip">Flownetics</span>
+    <span class="toc-chip">Madan &amp; Family — Storyboard</span>
+    <span class="toc-chip">&hellip;rest unchanged</span>
+  </div>
+</div>
+
+<h2>Open items for next session</h2>
+<ul class="open-items">
+  <li>A reported layout offset on house-renders.html was traced to the breakout bug above and fixed, but not yet re-confirmed against a fresh (non-cached) load</li>
+  <li>v1's Fine Arts and Animation pages still sit on the older template — only ArchiVis has been migrated across so far</li>
+  <li>No real architectural walkthrough footage exists for ArchiVis; the page currently uses an honestly-labeled stills recap instead</li>
+  <li>Flownetics/Kudiyum Koothum are the only two entries in the new Pitch Deck / Graphic Design category — more to fold in if Sanjay has other brochure/deck work</li>
+  <li>Long-standing, still open: "Vincent Van Goah" filename spelling in Fine Arts, Studio Log's placeholder password <code>changeme</code></li>
+</ul>
+
+<footer>
+  Sanace Website — internal dev log, not part of the public site.
+</footer>
+
+</body>
+</html>
