@@ -347,157 +347,8 @@ main {
 }
 
 /* ==========================================================================
-   Hero (sky band) — grayscale panel, portrait + bio side by side
+   Hero name flip (Sanjay -> Sanace)
    ========================================================================== */
-
-.sky-band {
-  position: relative;
-  z-index: 0;
-  padding-top: 2.5rem;
-  padding-bottom: 3rem;
-  overflow: hidden;
-}
-
-/* Brand swirl, traced from the business-card artwork (media/brand/swirl-texture.svg,
-   sourced from BUSSINESS CARD/RO/Assets/Swirl Vector.svg) -- masked so it inherits
-   the accent color per theme instead of baking a fixed color into the asset. */
-.sky-band::before {
-  content: "";
-  position: absolute;
-  top: -8%;
-  right: -4%;
-  width: 30%;
-  aspect-ratio: 462.33 / 1079.9;
-  background-color: var(--c-accent);
-  opacity: 0.16;
-  -webkit-mask-image: url("../media/brand/swirl-texture.svg");
-  mask-image: url("../media/brand/swirl-texture.svg");
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: top right;
-  mask-position: top right;
-  pointer-events: none;
-  z-index: -1;
-}
-
-.sky-band__content {
-  --c-text-inner: var(--c-text);
-  --c-accent-inner: var(--c-accent);
-  color: var(--c-text-inner);
-  max-width: 72rem;
-  margin: 0 auto;
-}
-
-/* Exact layout match. The portrait is the literal exported asset
-   (media/hero-portrait-exact.png, from Website References/Site ref/Hero
-   section _ 10oct26.png) placed full-bleed across a stage locked to its
-   own 1920x1080 canvas, so its position needs no coordinate math at all.
-   Text sizes keep the font-scale ratios measured from the source design
-   file (Hi=288, i'm/Sanjay=320, tags=48) via `cqw` units so everything
-   scales together; text positions are measured against that same
-   1920x1080 frame. No entrance animation here (per request) -- only the
-   Sanjay/Sanace hover-roll remains. */
-.hero-exact {
-  position: relative;
-  aspect-ratio: 1920 / 1080;
-  width: 100%;
-  container-type: inline-size;
-}
-
-.hero-layer {
-  position: absolute;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: space-between;
-  z-index: 1;
-}
-
-.hero-layer-top {
-  top: 16.7%;
-  align-items: flex-start;
-}
-
-.hero-layer-bottom {
-  top: 74.1%;
-  align-items: flex-start;
-  z-index: 3;
-}
-
-.hero-layer-name {
-  top: 39.8%;
-  align-items: flex-start;
-  justify-content: flex-end;
-}
-
-.hero-word {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(1.8rem, 15cqw, 4.8rem);
-  line-height: 0.9;
-  color: var(--c-text-inner);
-}
-
-/* "i'm" shares Sanjay's font-scale (320) in the source file, not Hi's
-   (288) -- the two top-row words are not actually the same size. */
-.hero-word-lg {
-  font-size: clamp(2rem, 16.7cqw, 5.3rem);
-}
-
-.hero-tags,
-.hero-role-right {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(0.8rem, 2.5cqw, 1.1rem);
-  line-height: 1.3;
-  color: var(--c-text-inner);
-}
-
-.hero-role-right { text-align: right; }
-
-.hero-role-right .hero-role-sub {
-  display: block;
-  margin-top: 0.2rem;
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 0.5em;
-  color: var(--c-muted);
-}
-
-.hero-portrait {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  transform: translateY(-10%);
-}
-
-.hero-portrait img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.hero-portrait .hero-exact-dark { display: none; }
-
-:root[data-theme="dark"] .hero-portrait .hero-exact-light { display: none; }
-:root[data-theme="dark"] .hero-portrait .hero-exact-dark { display: block; }
-
-/* Giant name type, right-aligned to the same edge as "i'm" above it --
-   sitting behind the portrait, same font-scale as "i'm" (320 vs Hi's 288). */
-.hero-name {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(2rem, 16.7cqw, 5.3rem);
-  line-height: 0.95;
-  letter-spacing: -0.01em;
-  color: var(--c-accent-inner);
-  text-align: right;
-  cursor: default;
-}
 
 /* Sanjay -> Sanace hover roll — restyled from v1's homepage wordmark flip
    (css/style.css .flip-word: a 3-glyph vertical track per letter, the
@@ -552,12 +403,9 @@ main {
   padding: 0 0.03em;
 }
 
-.flip-old {
-  color: var(--c-accent-inner);
-}
-
+.flip-old,
 .flip-new {
-  color: var(--c-accent-inner);
+  color: currentColor;
 }
 
 @keyframes name-flip-loop {
@@ -738,6 +586,152 @@ main {
 }
 
 /* ==========================================================================
+   Landing page — one continuous amber panel (assets/Landing Page .svg)
+   running from the brand banner through the contact card: personal intro,
+   project stack and contact all sit on the same card so the page reads as
+   a single amber "business card" surface, same spirit as the footer card.
+   Text inside is hardcoded to ink (not theme-driven) for the same reason
+   the footer hardcodes it -- it sits on amber in both themes.
+   ========================================================================== */
+
+.landing-amber {
+  position: relative;
+  border-radius: 2rem;
+  background-color: var(--c-accent);
+  color: #1A1511;
+  overflow: hidden;
+}
+
+@supports (corner-shape: squircle) {
+  .landing-amber { corner-shape: squircle; }
+}
+
+.landing-brand-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 2rem;
+  padding: clamp(2rem, 6vw, 3.5rem) clamp(1.25rem, 5vw, 3.5rem) 0;
+}
+
+.hero-intro-text {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.hero-greeting {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.hero-greeting .hero-hi {
+  display: block;
+  font-size: clamp(1.6rem, 1rem + 3vw, 2.6rem);
+}
+
+.hero-greeting .hero-im {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: clamp(1.8rem, 1.1rem + 3.4vw, 3rem);
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.4rem, 1.6rem + 7vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  color: #1A1511;
+  text-align: left;
+  cursor: default;
+}
+
+.hero-quote {
+  margin-top: 1.5rem;
+  max-width: 26rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.1rem, 0.9rem + 1vw, 1.4rem);
+  line-height: 1.4;
+}
+
+.hero-intro-media {
+  flex: 1 1 18rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1.5rem;
+}
+
+.hero-portrait-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 24rem;
+}
+
+.hero-portrait-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-portrait-wrap .hero-exact-dark { display: none; }
+:root[data-theme="dark"] .hero-portrait-wrap .hero-exact-light { display: none; }
+:root[data-theme="dark"] .hero-portrait-wrap .hero-exact-dark { display: block; }
+
+.hero-role-tag {
+  position: absolute;
+  left: 8%;
+  bottom: 26%;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-size: clamp(0.9rem, 0.6rem + 1vw, 1.3rem);
+  color: #FFFFFF;
+}
+
+.hero-do {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  text-align: right;
+}
+
+.hero-do-label {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1rem, 0.8rem + 0.6vw, 1.2rem);
+  flex-shrink: 0;
+}
+
+.hero-do-list {
+  list-style: none;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(1.2rem, 0.9rem + 1.6vw, 1.9rem);
+  line-height: 1.25;
+  color: #FFFFFF;
+}
+
+@media (max-width: 36rem) {
+  .hero-intro { align-items: flex-start; }
+  .hero-intro-media { align-items: flex-start; }
+  .hero-do { text-align: left; }
+}
+
+/* ==========================================================================
    Projects — numbered cards, matching the Wix "Alex Turner" reference's
    client-card structure (number + eyebrow + title + pill CTA, image below),
    kept always-visible rather than the reference's click-to-expand, to stay
@@ -758,55 +752,67 @@ main {
   font-size: 1.3rem;
 }
 
+/* Horizontal "shuffled deck" layout: cards overlap in a fanned row, each
+   tilted by its --i index (set inline per card) around a centered curve,
+   straightening and lifting to the front on hover/focus. Horizontally
+   scrollable so all 8 cards stay reachable regardless of viewport width. */
 .projects-cards {
   display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+  align-items: center;
+  gap: 0;
   margin-top: 2rem;
-  max-width: 80%;
-  margin-left: auto;
-  margin-right: auto;
+  padding: 2.5rem clamp(1.5rem, 6vw, 4rem) 3rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
 }
 
 .project-card {
-  position: sticky;
-  top: 6rem;
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(13rem, 24vw, 17rem);
+  margin-left: -2.75rem;
   z-index: var(--i);
   background-color: var(--c-bg);
+  color: var(--c-text);
   border: 1px solid var(--c-border);
-  border-radius: 1.5rem;
-  padding: clamp(1.25rem, 3vw, 1.75rem);
-  box-shadow: 0 -4px 24px -8px color-mix(in oklch, var(--c-text) 12%, transparent);
-  opacity: 0;
-  transform: translateY(30px);
-  filter: blur(4px);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  border-radius: 1.25rem;
+  padding: 1rem;
+  box-shadow: 0 16px 30px -14px rgba(0, 0, 0, 0.35);
+  transform: rotate(calc((var(--i, 1) - 4.5) * 3.2deg));
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease, border-color 0.25s ease;
+  scroll-snap-align: center;
 }
 
-.project-card:hover {
+.project-card:first-child { margin-left: 0; }
+
+.project-card:hover,
+.project-card:focus-within {
+  transform: rotate(0deg) translateY(-1.25rem) scale(1.05);
+  z-index: 20 !important;
+  box-shadow: 0 24px 40px -16px rgba(0, 0, 0, 0.4);
   border-color: var(--c-accent);
-  box-shadow: 0 12px 24px -12px color-mix(in oklch, var(--c-accent) 50%, transparent);
 }
 
 .project-card.is-visible {
-  animation: project-row-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation: project-fan-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 1) * 0.06s);
 }
 
-@keyframes project-row-rise {
-  to { opacity: 1; transform: none; filter: blur(0); }
+@keyframes project-fan-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) rotate(calc((var(--i, 1) - 4.5) * 3.2deg)) scale(0.9);
+  }
 }
 
-:root.no-motion .project-card {
-  opacity: 1;
-  transform: none;
-  filter: none;
-}
+:root.no-motion .project-card { transform: none; animation: none; }
 
 .project-card-header {
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .project-card-heading {
@@ -827,7 +833,7 @@ main {
 .project-card-heading h3 {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: 1.15rem;
+  font-size: 1rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -865,11 +871,6 @@ main {
   margin-top: 0.75rem;
   font-size: 0.82rem;
   color: var(--c-muted);
-}
-
-@media (max-width: 30rem) {
-  .project-card-header { flex-wrap: wrap; }
-  .projects-cards { max-width: 100%; }
 }
 
 /* ==========================================================================
