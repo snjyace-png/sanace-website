@@ -275,17 +275,21 @@ main {
 .hero-sentinel { height: 1px; }
 
 .header-wordmark {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   flex-shrink: 0;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 1rem;
-  color: var(--c-text);
   transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+.header-wordmark-img {
+  display: block;
+  height: 1.5rem;
+  width: auto;
+  border-radius: 0.4rem;
+}
+
 @media (min-width: 480px) {
-  .header-wordmark { font-size: 1.2rem; }
+  .header-wordmark-img { height: 1.8rem; }
 }
 
 .header-contact-btn,
