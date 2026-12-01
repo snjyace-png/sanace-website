@@ -198,27 +198,6 @@ window.addEventListener('resize', measureFlipLetters);
   }
 })();
 
-// Randomize project card order on every load. Re-assigns --i (the sticky
-// stack z-index) to match the new order so cards still pile correctly.
-(function () {
-  var grid = document.getElementById('feedGrid');
-  if (!grid) return;
-  var cards = Array.prototype.slice.call(grid.querySelectorAll('.project-card'));
-  if (cards.length < 2) return;
-
-  for (var i = cards.length - 1; i > 0; i--) {
-    var j = Math.floor(Math.random() * (i + 1));
-    var tmp = cards[i];
-    cards[i] = cards[j];
-    cards[j] = tmp;
-  }
-
-  cards.forEach(function (card, index) {
-    card.style.setProperty('--i', index + 1);
-    grid.appendChild(card);
-  });
-})();
-
 // Project card entrance animation (rise-in once, first time scrolled into view)
 if (!prefersReduced && 'IntersectionObserver' in window) {
   var projectRowObserver = new IntersectionObserver(
