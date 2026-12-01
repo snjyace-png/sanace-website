@@ -439,6 +439,31 @@ section::after {
   align-items: center;
 }
 
+/* Brand swirl, traced from the business-card artwork (../media/brand/swirl-texture.svg,
+   sourced from BUSSINESS CARD/RO/Assets/Swirl Vector.svg) -- masked so it inherits
+   the accent color per theme instead of baking a fixed color into the asset. */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 2%;
+  right: 2%;
+  width: 26%;
+  max-width: 22rem;
+  aspect-ratio: 462.33 / 1079.9;
+  background-color: var(--tiger);
+  opacity: 0.14;
+  -webkit-mask-image: url("../../media/brand/swirl-texture.svg");
+  mask-image: url("../../media/brand/swirl-texture.svg");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: top right;
+  mask-position: top right;
+  pointer-events: none;
+  z-index: -1;
+}
+
 .hero-inner {
   width: fit-content;
   max-width: 100%;

@@ -351,6 +351,31 @@ main {
   z-index: 0;
   padding-top: 2.5rem;
   padding-bottom: 3rem;
+  overflow: hidden;
+}
+
+/* Brand swirl, traced from the business-card artwork (media/brand/swirl-texture.svg,
+   sourced from BUSSINESS CARD/RO/Assets/Swirl Vector.svg) -- masked so it inherits
+   the accent color per theme instead of baking a fixed color into the asset. */
+.sky-band::before {
+  content: "";
+  position: absolute;
+  top: -8%;
+  right: -4%;
+  width: 30%;
+  aspect-ratio: 462.33 / 1079.9;
+  background-color: var(--c-accent);
+  opacity: 0.16;
+  -webkit-mask-image: url("../media/brand/swirl-texture.svg");
+  mask-image: url("../media/brand/swirl-texture.svg");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: top right;
+  mask-position: top right;
+  pointer-events: none;
+  z-index: -1;
 }
 
 .sky-band__content {
