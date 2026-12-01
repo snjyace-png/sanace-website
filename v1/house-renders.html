@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="../media/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../media/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../media/brand/favicon-192.png">
+  <link rel="apple-touch-icon" href="../media/brand/favicon-180.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sanace">
+  <meta property="og:title" content="ArchiVis — Sanace">
+  <meta property="og:description" content="Sanjay K (Sanace) — Visual Designer. Animation · Storyboard · Pre-Vis. NID Ahmedabad alumnus.">
+  <meta property="og:image" content="https://sanace-website.vercel.app/media/brand/og-image.png">
+  <meta property="og:url" content="https://sanace-website.vercel.app/v1/house-renders.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ArchiVis — Sanace">
+  <meta name="twitter:description" content="Sanjay K (Sanace) — Visual Designer. Animation · Storyboard · Pre-Vis. NID Ahmedabad alumnus.">
+  <meta name="twitter:image" content="https://sanace-website.vercel.app/media/brand/og-image.png">
+  <title>ArchiVis — Sanace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+
+  <header class="site-header-v2">
+    <div class="header-pill">
+      <a href="../index.html" class="header-wordmark"><img src="../media/brand/header-pill.svg" alt="Sanace" class="header-wordmark-img"></a>
+      <nav class="header-nav" aria-label="Section">
+        <a href="../index.html#work" class="header-nav-link">Work</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+        </button>
+        <button class="header-menu-toggle" id="headerMenuToggle" aria-label="Toggle menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <a href="../index.html#contact" class="header-contact-btn">
+          <span class="reveal-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </span>Contact Now
+        </a>
+      </div>
+      <div class="header-mobile-menu" id="headerMobileMenu">
+        <a href="../index.html#work">Work</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="project-detail house-render-page" id="house-renders">
+      <div class="section-marker">
+        <span class="marker-num">&#9679;</span>
+        <span class="marker-label">//ArchiVis</span>
+        <span class="marker-meta"><a href="../index.html#work">&larr; Back to Work</a></span>
+      </div>
+      <h1 class="section-heading reveal">ArchiVis</h1>
+      <p class="section-lead reveal">Architectural visualization &mdash; a house I designed and rendered myself, now an actual building.</p>
+
+      <h2 class="case-heading reveal">From plan to built</h2>
+      <div class="case-process-row reveal">
+        <figure class="case-image">
+          <img src="house-renders/process/01-plan.jpg" alt="The plan -- floor plan" loading="lazy">
+        </figure>
+        <figure class="case-image">
+          <img src="house-renders/process/02-3d-model.jpg" alt="The plan in 3D -- walls, rooms, openings" loading="lazy">
+        </figure>
+        <figure class="case-image">
+          <img src="house-renders/process/03-exterior-render.jpg" alt="Exterior render" loading="lazy">
+        </figure>
+      </div>
+      <div class="case-process-row reveal">
+        <figure class="case-image">
+          <img src="house-renders/process/04-entrance-render.jpg" alt="At the gate -- entrance render" loading="lazy">
+        </figure>
+        <figure class="case-image">
+          <img src="house-renders/process/05-render-vs-built.jpg" alt="Render and reality -- same house, render vs built" loading="lazy">
+        </figure>
+        <figure class="case-image">
+          <img src="house-renders/process/06-balcony-built.jpg" alt="Standing on that balcony -- site photo" loading="lazy">
+        </figure>
+      </div>
+
+      <p class="section-note reveal">Selected final renders from the project.</p>
+
+      <div class="house-render-grid" id="houseRenderGrid"></div>
+      <p class="house-render-empty" id="houseRenderEmpty" hidden>More to come.</p>
+    </section>
+  </main>
+
+  <div class="lightbox" id="houseRenderLightbox" hidden role="dialog" aria-modal="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous piece">&#8249;</button>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next piece">&#8250;</button>
+    <div class="lightbox-stage">
+      <img class="lightbox-image" id="lightboxImage" src="" alt="">
+    </div>
+    <div class="lightbox-details">
+      <p class="lightbox-title" id="lightboxTitle"></p>
+      <p class="lightbox-medium" id="lightboxMedium" hidden></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p class="wordmark-small"><a href="../index.html">Sanace</a></p>
+    <p>&copy; 2026 Sanace. All rights reserved.</p>
+    <a href="../index.html" class="back-to-top">Back to home</a>
+  </footer>
+
+  <script src="js/house-render-manifest.js"></script>
+  <script src="https://unpkg.com/lenis@1/dist/lenis.min.js"></script>
+  <script src="js/script.js" defer></script>
+  <script>
+    (function () {
+      var grid = document.getElementById('houseRenderGrid');
+      var empty = document.getElementById('houseRenderEmpty');
+      var pieces = window.HOUSE_RENDERS || [];
+
+      if (!pieces.length) {
+        empty.hidden = false;
+        return;
+      }
+
+      function layoutItem(item, img) {
+        if (!img.naturalWidth || !img.naturalHeight) return;
+
+        var gridStyles = getComputedStyle(grid);
+        var rowUnit = parseFloat(gridStyles.gridAutoRows);
+        var gap = parseFloat(gridStyles.rowGap || gridStyles.gap) || 0;
+        var aspect = img.naturalWidth / img.naturalHeight;
+
+        var rect = item.getBoundingClientRect();
+        var renderedHeight = rect.width / aspect;
+        var rowSpan = Math.max(1, Math.ceil((renderedHeight + gap) / (rowUnit + gap)));
+        item.style.gridRowEnd = 'span ' + rowSpan;
+      }
+
+      var entries = [];
+
+      pieces.forEach(function (piece, index) {
+        var item = document.createElement('figure');
+        item.className = 'house-render-item';
+
+        var img = document.createElement('img');
+        img.src = piece.src;
+        img.alt = piece.title || 'House render';
+        img.loading = 'lazy';
+        item.appendChild(img);
+
+        if (piece.title) {
+          var caption = document.createElement('figcaption');
+          caption.className = 'house-render-item-title';
+          caption.textContent = piece.title;
+          item.appendChild(caption);
+        }
+
+        item.addEventListener('click', function () {
+          openLightbox(index);
+        });
+
+        grid.appendChild(item);
+        entries.push({ item: item, img: img });
+
+        if (img.complete) {
+          layoutItem(item, img);
+        } else {
+          img.addEventListener('load', function () {
+            layoutItem(item, img);
+          });
+        }
+      });
+
+      var resizeTimer;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          entries.forEach(function (entry) {
+            layoutItem(entry.item, entry.img);
+          });
+        }, 150);
+      });
+
+      // Fullscreen lightbox
+
+      var lightbox = document.getElementById('houseRenderLightbox');
+      var lightboxImage = document.getElementById('lightboxImage');
+      var lightboxTitle = document.getElementById('lightboxTitle');
+      var lightboxMedium = document.getElementById('lightboxMedium');
+      var lightboxClose = document.getElementById('lightboxClose');
+      var lightboxPrev = document.getElementById('lightboxPrev');
+      var lightboxNext = document.getElementById('lightboxNext');
+      var currentIndex = 0;
+
+      function render(index) {
+        var piece = pieces[index];
+        lightboxImage.src = piece.src;
+        lightboxImage.alt = piece.title || 'House render';
+        lightboxTitle.textContent = piece.title || '';
+        lightboxTitle.hidden = !piece.title;
+        lightboxMedium.textContent = piece.medium || '';
+        lightboxMedium.hidden = !piece.medium;
+      }
+
+      function openLightbox(index) {
+        currentIndex = index;
+        render(currentIndex);
+        lightbox.hidden = false;
+        document.body.style.overflow = 'hidden';
+        if (typeof lenis !== 'undefined' && lenis) {
+          lenis.stop();
+        }
+      }
+
+      function closeLightbox() {
+        lightbox.hidden = true;
+        document.body.style.overflow = '';
+        if (typeof lenis !== 'undefined' && lenis) {
+          lenis.start();
+        }
+      }
+
+      function showRelative(delta) {
+        currentIndex = (currentIndex + delta + pieces.length) % pieces.length;
+        render(currentIndex);
+      }
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightboxPrev.addEventListener('click', function () { showRelative(-1); });
+      lightboxNext.addEventListener('click', function () { showRelative(1); });
+
+      lightbox.addEventListener('click', function (e) {
+        if (!e.target.closest('.lightbox-image, .lightbox-details, .lightbox-close, .lightbox-nav')) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (lightbox.hidden) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') showRelative(-1);
+        if (e.key === 'ArrowRight') showRelative(1);
+      });
+    })();
+  </script>
+</body>
+</html>
