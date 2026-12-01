@@ -659,8 +659,8 @@ main {
 .project-card {
   position: relative;
   flex: 0 0 auto;
-  width: clamp(13rem, 24vw, 17rem);
-  margin-left: -2.75rem;
+  width: clamp(14rem, 22vw, 21rem);
+  margin-left: -3.25rem;
   z-index: var(--i);
   background-color: var(--c-bg);
   color: var(--c-text);
@@ -760,6 +760,18 @@ main {
   margin-top: 0.75rem;
   font-size: 0.82rem;
   color: var(--c-muted);
+}
+
+@media (max-width: 36rem) {
+  .project-card {
+    width: clamp(9.5rem, 58vw, 11.5rem);
+    margin-left: -1.75rem;
+    padding: 0.7rem;
+  }
+
+  .project-card-heading h3 { font-size: 0.85rem; }
+  .project-eyebrow { font-size: 0.6rem; }
+  .project-tag { font-size: 0.72rem; margin-top: 0.5rem; }
 }
 
 /* ==========================================================================
