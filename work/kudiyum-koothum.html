@@ -71,6 +71,9 @@
       <p class="section-note reveal">Film pitch deck &mdash; all 13 slides, in sequence.</p>
 
       <div class="storyboard-grid is-gallery" id="kudiyumKoothumGrid"></div>
+
+      <h2 class="case-heading reveal">Cast &amp; Crew</h2>
+      <div class="storyboard-grid is-gallery" id="kudiyumCastCrewGrid"></div>
     </section>
   </main>
 
@@ -104,25 +107,37 @@
   <script src="../js/script.js" defer></script>
   <script>
     (function () {
-      var grid = document.getElementById('kudiyumKoothumGrid');
-      var slides = window.KUDIYUM_KOOTHUM_SLIDES || [];
+      var deckSlides = window.KUDIYUM_KOOTHUM_SLIDES || [];
+      var castCrewSlides = window.KUDIYUM_KOOTHUM_CAST_CREW || [];
+      // One combined array drives the lightbox so prev/next flows straight
+      // from the pitch deck into the cast & crew deck; each grid below just
+      // renders its own slice at the right offset into it.
+      var slides = deckSlides.concat(castCrewSlides);
 
-      slides.forEach(function (item, index) {
-        var fig = document.createElement('figure');
-        fig.className = 'storyboard-item';
+      function buildGrid(gridId, items, offset) {
+        var grid = document.getElementById(gridId);
+        if (!grid) return;
+        items.forEach(function (item, i) {
+          var index = offset + i;
+          var fig = document.createElement('figure');
+          fig.className = 'storyboard-item';
 
-        var img = document.createElement('img');
-        img.src = item.src;
-        img.alt = item.label || ('Slide ' + (index + 1));
-        img.loading = 'lazy';
-        fig.appendChild(img);
+          var img = document.createElement('img');
+          img.src = item.src;
+          img.alt = item.label || ('Slide ' + (index + 1));
+          img.loading = 'lazy';
+          fig.appendChild(img);
 
-        fig.addEventListener('click', function () {
-          openLightbox(index);
+          fig.addEventListener('click', function () {
+            openLightbox(index);
+          });
+
+          grid.appendChild(fig);
         });
+      }
 
-        grid.appendChild(fig);
-      });
+      buildGrid('kudiyumKoothumGrid', deckSlides, 0);
+      buildGrid('kudiyumCastCrewGrid', castCrewSlides, deckSlides.length);
 
       // Fullscreen lightbox
 
