@@ -1468,23 +1468,18 @@ body > footer.site-footer { margin-top: 3rem; }
   white-space: pre-wrap;
 }
 
-/* Visual frames (case images, embedded video, the process-row grid) break
-   out of the narrow 42rem reading column and scale with the viewport --
-   filling ~85% of screen width, up to a cap matching the homepage project
-   card's own max-width (.projects-cards: 80% of main's ~1240px content
-   width at the 1440px main breakpoint = 992px = 62rem) -- the same visual
-   size as a project card, used as the universal cap across all project
-   pages, rather than being capped to the text column's width like the
-   prose around them. */
+/* Visual frames (case images, embedded video, the process-row grid) stay
+   inside the same 42rem column as the prose around them -- full width of
+   that column, same left/right edges as the heading and body text above
+   and below, rather than breaking out wider and re-centering on their own
+   axis (which left text and images on two different edges). */
 .case-image,
 .project-media,
 .case-process-row {
-  width: min(85vw, 62rem);
-  max-width: min(85vw, 62rem);
+  width: 100%;
+  max-width: 100%;
   margin-top: 1.5rem;
   margin-bottom: 1.5rem;
-  margin-left: 50%;
-  transform: translateX(-50%);
 }
 
 .case-image,
@@ -1528,9 +1523,6 @@ body > footer.site-footer { margin-top: 3rem; }
 
 .case-process-row .case-image {
   margin: 0;
-  width: auto;
-  max-width: none;
-  transform: none;
 }
 
 .case-pipeline {
