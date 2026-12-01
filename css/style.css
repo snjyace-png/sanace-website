@@ -1324,23 +1324,49 @@ main {
    Footer
    ========================================================================== */
 
+/* Footer panel — recreates the business card's FRONT face (BUSSINESS CARD/
+   RO/SANACE _ B Card _ F&B_Print.pdf, page 1): amber ground, a faint
+   tonal swirl, and the two-tone "SANace" cut -- "SAN" light, "ace" dark,
+   same split the card's die-cut lettering uses. */
 .site-footer {
+  position: relative;
   border-radius: 2rem;
-  background-color: var(--c-text);
-  color: var(--c-bg);
+  background-color: var(--c-accent);
+  color: var(--ink, #1A1511);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1.75rem;
   padding: clamp(2.5rem, 8vw, 4.5rem) 1.5rem;
   margin-bottom: 2rem;
+  overflow: hidden;
 }
 
 @supports (corner-shape: squircle) {
   .site-footer { corner-shape: squircle; }
 }
 
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--c-accent-highlight, #FCCF05);
+  opacity: 0.4;
+  -webkit-mask-image: url("../media/brand/swirl-texture.svg");
+  mask-image: url("../media/brand/swirl-texture.svg");
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .site-footer-mark {
+  position: relative;
+  z-index: 1;
   font-family: var(--font-display);
   font-weight: 900;
   font-size: clamp(3rem, 13vw, 8.5rem);
@@ -1350,7 +1376,12 @@ main {
   user-select: none;
 }
 
+.site-footer-mark .mark-light { color: #FFFFFF; }
+.site-footer-mark .mark-dark { color: #1A1511; }
+
 .site-footer-socials {
+  position: relative;
+  z-index: 1;
   list-style: none;
   display: flex;
   flex-direction: row;
@@ -1363,12 +1394,12 @@ main {
 .social-text-link {
   display: inline-flex;
   align-items: center;
-  color: var(--c-bg);
+  color: #1A1511;
   transition: transform var(--dur-fast) var(--ease-out-sharp), color var(--dur-fast) ease;
 }
 
 .social-text-link:hover {
-  color: var(--c-accent);
+  color: #FFFFFF;
 }
 
 @media (hover: hover) {
