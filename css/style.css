@@ -686,6 +686,10 @@ main {
 
 .project-card:first-child { margin-left: 0; }
 
+@media (min-width: 1024px) {
+  .project-card { width: clamp(16rem, 20vw, 24rem); }
+}
+
 .project-card:hover,
 .project-card:focus-within {
   transform: rotate(0deg) translateY(-1.25rem) scale(1.05);
