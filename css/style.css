@@ -1724,6 +1724,16 @@ body > footer.site-footer { margin-top: 3rem; }
   margin-right: auto;
 }
 
+/* Gallery mode: multiple thumbnails visible at once (a grid, not a single
+   scrolling column) -- used for decks/slide sets rather than long shot
+   sequences, where seeing the whole set at a glance matters more than
+   reading it top to bottom. */
+.storyboard-grid.is-gallery {
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+  max-width: 64rem;
+}
+
 .storyboard-item {
   position: relative;
   aspect-ratio: 16 / 9;
