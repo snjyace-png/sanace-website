@@ -22,7 +22,7 @@
   <title>Sanace — Storyboard, 3D Visualization &amp; Concept Art</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,500;1,9..144,600;1,9..144,700;1,9..144,800;1,9..144,900&family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script>
     (function () {
@@ -63,53 +63,13 @@
   <main>
     <div class="stack">
 
-      <!-- ============ LANDING (one continuous amber panel) ============ -->
-      <div class="landing-amber">
-
-        <img src="media/brand/footer-banner.svg" alt="Sanace Designs" class="landing-brand-banner" width="1440" height="650" loading="lazy">
-
-        <!-- ---- Personal intro ---- -->
-        <div class="hero-intro">
-          <div class="hero-intro-text">
-            <p class="hero-greeting"><span class="hero-hi">Hi</span><span class="hero-im">i'm</span></p>
-            <h1 class="hero-name">
-              <span class="flip-word">
-                <span class="flip-letter" style="--i: 0"><span class="flip-track"><span class="flip-glyph flip-old">S</span><span class="flip-glyph flip-new">S</span><span class="flip-glyph flip-old">S</span></span></span>
-                <span class="flip-letter" style="--i: 1"><span class="flip-track"><span class="flip-glyph flip-old">a</span><span class="flip-glyph flip-new">a</span><span class="flip-glyph flip-old">a</span></span></span>
-                <span class="flip-letter" style="--i: 2"><span class="flip-track"><span class="flip-glyph flip-old">n</span><span class="flip-glyph flip-new">n</span><span class="flip-glyph flip-old">n</span></span></span>
-                <span class="flip-letter" style="--i: 3"><span class="flip-track"><span class="flip-glyph flip-old">j</span><span class="flip-glyph flip-new">a</span><span class="flip-glyph flip-old">j</span></span></span>
-                <span class="flip-letter" style="--i: 4"><span class="flip-track"><span class="flip-glyph flip-old">a</span><span class="flip-glyph flip-new">c</span><span class="flip-glyph flip-old">a</span></span></span>
-                <span class="flip-letter" style="--i: 5"><span class="flip-track"><span class="flip-glyph flip-old">y</span><span class="flip-glyph flip-new">e</span><span class="flip-glyph flip-old">y</span></span></span>
-              </span>
-            </h1>
-            <p class="hero-quote">"I help people visualise their ideas and bring it to life"</p>
-          </div>
-
-          <div class="hero-intro-media">
-            <div class="hero-portrait-wrap">
-              <img src="media/hero-portrait-exact.png" alt="Sanjay K" class="hero-exact-light">
-              <img src="media/hero-exact-dark.png" alt="Sanjay K" class="hero-exact-dark">
-              <span class="hero-role-tag">Designer / Animator</span>
-            </div>
-            <div class="hero-do">
-              <span class="hero-do-label">I do</span>
-              <ul class="hero-do-list">
-                <li>Storyboard</li>
-                <li>Animation</li>
-                <li>Pre-Vis</li>
-              </ul>
-            </div>
-          </div>
-        </div>
+      <!-- ============ LANDING (locked background image; only the header
+           pill and project cards below are real/interactive) ============ -->
+      <div class="landing-bg">
 
         <div class="hero-sentinel"></div>
 
-        <!-- ---- Project stack ---- -->
-        <section id="work">
-          <div class="feed-heading-row">
-            <h2 class="section-title">Projects</h2>
-          </div>
-
+        <section id="work" class="project-stack-overlay">
           <div class="projects-cards" id="feedGrid">
 
           <article class="project-card" style="--i:1">
@@ -219,70 +179,11 @@
           </div>
         </section>
 
-        <!-- ---- Contact ---- -->
-        <section id="contact">
-          <h2 class="contact-cta-headline">Let's discuss your Visual Solution!</h2>
-
-          <div class="contact-card">
-            <div class="contact-card-tab" aria-hidden="true"></div>
-            <div class="contact-card-id">
-              <p class="contact-card-name">Sanjay K</p>
-              <p class="contact-card-role">Designer &middot; Animator</p>
-
-              <div class="contact-card-links">
-                <div class="contact-cta-item contact-card-item">
-                  <a href="mailto:sanacedesigns@gmail.com" class="contact-cta-icon contact-card-link" data-copy="sanacedesigns@gmail.com" data-redirect="mailto:sanacedesigns@gmail.com" aria-label="Email me">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>
-                    <span>sanacedesigns@gmail.com</span>
-                  </a>
-                  <div class="contact-cta-popup">
-                    <p>Email copied <button type="button" class="contact-cta-popup-btn">Open Mail</button></p>
-                  </div>
-                </div>
-                <div class="contact-cta-item contact-card-item">
-                  <a href="https://wa.me/919488577449" target="_blank" rel="noopener noreferrer" class="contact-cta-icon contact-card-link" data-copy="+91 94885 77449" data-redirect="https://wa.me/919488577449" aria-label="Message on WhatsApp">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.67c2.24 0 4.35.87 5.93 2.46a8.3 8.3 0 0 1 2.45 5.92c0 4.62-3.76 8.38-8.38 8.38a8.4 8.4 0 0 1-4.26-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.33 8.33 0 0 1-1.28-4.45c0-4.62 3.76-8.44 8.33-8.44zm-4.6 4.77c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.6.13.17 1.76 2.8 4.38 3.81 2.17.84 2.61.67 3.08.63.47-.04 1.52-.62 1.74-1.22.21-.6.21-1.11.15-1.22-.06-.11-.23-.17-.48-.3-.25-.13-1.52-.75-1.76-.84-.23-.08-.4-.13-.57.13-.17.25-.65.83-.8 1-.15.17-.3.19-.55.06-.25-.13-1.07-.4-2.03-1.26-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.3.38-.44.13-.15.17-.25.25-.42.08-.17.04-.32-.02-.44-.06-.13-.57-1.42-.79-1.94-.2-.5-.42-.44-.57-.44z"/></svg>
-                    <span>+91 94885 77449</span>
-                  </a>
-                  <div class="contact-cta-popup">
-                    <p>Number copied <button type="button" class="contact-cta-popup-btn">Open WhatsApp</button></p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-      </div>
-
-      <!-- ============ FOOTER ============ -->
-      <div>
-        <footer class="site-footer">
-          <img src="media/brand/footer-banner.svg" alt="Sanace Designs" class="site-footer-banner" width="1440" height="650" loading="lazy">
-          <ul class="site-footer-socials">
-            <li><a href="https://linkedin.com/in/snjyace" target="_blank" rel="noopener noreferrer" class="social-text-link">
-              <span class="reveal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span>linkedin.com/in/snjyace
-            </a></li>
-            <li><a href="studio-log.html" class="social-text-link">
-              <span class="reveal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>Studio Log
-            </a></li>
-            <li><a href="#" class="social-text-link" id="backToTop">
-              <span class="reveal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></span>Back to top
-            </a></li>
-          </ul>
-        </footer>
-        <p class="footer-copyright">&copy; 2026 Sanace &middot; <a href="v1/index.html">v1</a></p>
       </div>
 
     </div>
   </main>
 
   <script src="js/script.js" defer></script>
-  <script>
-    document.getElementById('backToTop').addEventListener('click', function (e) {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  </script>
 </body>
 </html>
