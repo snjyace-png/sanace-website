@@ -1324,10 +1324,10 @@ main {
    Footer
    ========================================================================== */
 
-/* Footer panel — recreates the business card's FRONT face (BUSSINESS CARD/
-   RO/SANACE _ B Card _ F&B_Print.pdf, page 1): amber ground, a faint
-   tonal swirl, and the two-tone "SANace" cut -- "SAN" light, "ace" dark,
-   same split the card's die-cut lettering uses. */
+/* Footer panel — recreates the business card's FRONT face, using the
+   designed artwork (assets/Footer Banner.svg -> media/brand/footer-banner.svg)
+   directly: amber ground, tonal swirl, and the two-tone "SANace" cut baked
+   into the vector, rather than approximating it with CSS mask + font. */
 .site-footer {
   position: relative;
   border-radius: 2rem;
@@ -1337,7 +1337,7 @@ main {
   flex-direction: column;
   align-items: center;
   gap: 1.75rem;
-  padding: clamp(2.5rem, 8vw, 4.5rem) 1.5rem;
+  padding: 0 0 clamp(2rem, 6vw, 3rem);
   margin-bottom: 2rem;
   overflow: hidden;
 }
@@ -1346,38 +1346,11 @@ main {
   .site-footer { corner-shape: squircle; }
 }
 
-.site-footer::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-color: var(--c-accent-highlight, #FCCF05);
-  opacity: 0.4;
-  -webkit-mask-image: url("../media/brand/swirl-texture.svg");
-  mask-image: url("../media/brand/swirl-texture.svg");
-  -webkit-mask-size: cover;
-  mask-size: cover;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-  pointer-events: none;
-  z-index: 0;
+.site-footer-banner {
+  display: block;
+  width: 100%;
+  height: auto;
 }
-
-.site-footer-mark {
-  position: relative;
-  z-index: 1;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(3rem, 13vw, 8.5rem);
-  line-height: 0.9;
-  letter-spacing: -0.02em;
-  text-align: center;
-  user-select: none;
-}
-
-.site-footer-mark .mark-light { color: #FFFFFF; }
-.site-footer-mark .mark-dark { color: #1A1511; }
 
 .site-footer-socials {
   position: relative;
@@ -1389,6 +1362,7 @@ main {
   justify-content: center;
   gap: 0.75rem 2rem;
   font-size: 0.9rem;
+  padding: 0 1.5rem;
 }
 
 .social-text-link {
