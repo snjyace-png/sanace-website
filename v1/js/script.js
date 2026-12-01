@@ -88,27 +88,33 @@ if (siteHeaderEl && heroSentinel && 'IntersectionObserver' in window) {
 
 // Theme toggle
 var themeToggle = document.getElementById('themeToggle');
-themeToggle.addEventListener('click', function () {
-  var current = document.documentElement.getAttribute('data-theme');
-  var next = current === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem('theme', next);
-});
-
-// Local time ticker (IST)
-var localTimeEl = document.getElementById('localTime');
-var timeFormatter = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Asia/Kolkata',
-  hour: '2-digit',
-  minute: '2-digit',
-  second: '2-digit',
-  hour12: false
-});
-function updateLocalTime() {
-  localTimeEl.textContent = timeFormatter.format(new Date());
+if (themeToggle) {
+  themeToggle.addEventListener('click', function () {
+    var current = document.documentElement.getAttribute('data-theme');
+    var next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  });
 }
-updateLocalTime();
-setInterval(updateLocalTime, 1000);
+
+// Local time ticker (IST) -- v1/index.html's original header only; the
+// newer site-header-v2 pill (house-renders.html, fine-arts.html,
+// animation-shorts.html) has no #localTime element.
+var localTimeEl = document.getElementById('localTime');
+if (localTimeEl) {
+  var timeFormatter = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kolkata',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false
+  });
+  var updateLocalTime = function () {
+    localTimeEl.textContent = timeFormatter.format(new Date());
+  };
+  updateLocalTime();
+  setInterval(updateLocalTime, 1000);
+}
 
 // Smooth scroll (Lenis)
 if (!prefersReduced && window.Lenis) {
