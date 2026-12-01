@@ -1111,8 +1111,6 @@ main {
 
 @media (min-width: 640px) {
   .contact-card {
-    grid-template-columns: 1.3fr 0.7fr;
-    align-items: center;
     padding: 3rem;
   }
 }
@@ -1149,8 +1147,7 @@ main {
   pointer-events: none;
 }
 
-.contact-card-id,
-.contact-card-qr {
+.contact-card-id {
   position: relative;
   z-index: 1;
 }
@@ -1196,28 +1193,6 @@ main {
   height: 1.2rem;
   flex-shrink: 0;
   color: var(--c-accent);
-}
-
-.contact-card-qr {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.6rem;
-  text-align: center;
-}
-
-.contact-card-qr-img {
-  width: clamp(5rem, 8vw, 7rem);
-  height: auto;
-  padding: 0.5rem;
-  background-color: #FFFFFF;
-  border-radius: 0.4rem;
-}
-
-.contact-card-domain {
-  font-size: 0.8rem;
-  color: var(--c-muted);
-  word-break: break-all;
 }
 
 .contact-form {
