@@ -1406,6 +1406,22 @@ body > footer.site-footer { margin-top: 3rem; }
   margin-bottom: 1.5rem;
 }
 
+.contact-direct-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+  list-style: none;
+}
+
+.contact-direct-list .social-text-link {
+  color: var(--c-text);
+  font-size: clamp(1.1rem, 1.3vw, 1.3rem);
+  font-weight: 600;
+}
+
+.contact-direct-list .social-text-link:hover { color: var(--c-accent); }
+
 .case-meta {
   display: flex;
   flex-wrap: wrap;
