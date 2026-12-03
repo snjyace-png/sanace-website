@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanace — Dev Log — Day 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F6F1E7;
+    --ink: #171310;
+    --tiger: #E85D04;
+    --text-muted: color-mix(in srgb, var(--ink) 55%, transparent);
+    --surface: color-mix(in srgb, var(--ink) 6%, var(--cream));
+    --border: color-mix(in srgb, var(--ink) 12%, transparent);
+    --font-display: "Archivo", sans-serif;
+    --font-body: "Inter", sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    padding: clamp(2rem, 6vw, 5rem) clamp(1.5rem, 6vw, 6rem);
+    max-width: 46rem;
+    margin: 0 auto;
+  }
+  header {
+    margin-bottom: clamp(2.5rem, 6vw, 4rem);
+  }
+  .eyebrow {
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tiger);
+    margin-bottom: 0.75rem;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(2rem, 6vw, 3rem);
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+  }
+  .meta {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+  .meta strong {
+    color: var(--ink);
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.15rem;
+    margin-top: 2.25rem;
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  p {
+    margin-bottom: 0.9rem;
+  }
+  ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  li {
+    position: relative;
+    padding-left: 1.25rem;
+  }
+  li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--tiger);
+  }
+  .open-items li::before {
+    background-color: var(--text-muted);
+  }
+  .snippet-box {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: clamp(1.5rem, 5vw, 2.5rem);
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+  }
+  .snippet-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    align-self: flex-start;
+  }
+  .toc-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    justify-content: center;
+    font-size: 0.78rem;
+  }
+  .toc-chip {
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  footer {
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Sanace &middot; Dev Log &middot; Day 10</p>
+  <h1>Thursday, 3 December 2026</h1>
+  <p class="meta"><strong>Hours worked:</strong> ~3h <span style="opacity:0.7">(analytics, the last v1-template migration, and a first pass on an external site audit)</span></p>
+</header>
+
+<p>Shorter day: wired up real traffic measurement, closed out the last page still sitting on the old v1 template, then worked through a third-party audit of the live site and knocked out its quick wins.</p>
+
+<h2>Vercel Analytics — both halves, now actually both</h2>
+<ul>
+  <li>Web Analytics script added to all 27 live pages (everything outside <code>.vercelignore</code>)</li>
+  <li>Speed Insights was reported as done in the same breath earlier today but hadn't actually been added — caught and fixed before wrapping up, so both scripts now sit side by side on every page</li>
+  <li>Both still need a manual "Enable" flip in the Vercel dashboard's Analytics tab — can't be toggled from the CLI</li>
+</ul>
+
+<h2>Fine Arts &amp; Animation — off v1, onto the current template</h2>
+<ul>
+  <li>Rebuilt as <code>work/fine-arts.html</code> (37 pieces, titles + mediums preserved) and <code>work/animation-shorts.html</code> (21 clips, autoplay-in-viewport behavior preserved) on the same storyboard-grid + lightbox pattern as every other case-study page, replacing v1's bespoke JS-measured masonry</li>
+  <li>Homepage cards repointed to the new pages; v1's own copies left untouched since v1's own homepage still links to them internally</li>
+  <li>With this, every live page is now on the current template — the v1-migration thread that started with ArchiVis on Day 9 is closed</li>
+</ul>
+
+<h2>External audit — quick wins done, bigger items queued</h2>
+<p>Sanjay brought in a third-party portfolio audit. Acted on the fast fixes, left the multi-day ones for later:</p>
+<ul>
+  <li>Homepage had no footer and no <code>#contact</code> section at all — the header's "Contact Now" button was pointing at a section that didn't exist. Added a real contact section plus a footer, both with tappable email, LinkedIn, and a résumé link</li>
+  <li>Flownetics' homepage card said "Pitch Deck"; the page itself says bi-fold brochure. Card now reads "Brochure / Graphic Design"</li>
+  <li>Homepage <code>&lt;title&gt;</code>/OG tags said "Storyboard, 3D Visualization &amp; Concept Art"; the hero image says "Storyboard · Animation · Pre-Vis". Unified to the hero's wording</li>
+  <li>Contact email set to <code>sanacedesigns@gmail.com</code> on the homepage and the Résumé page</li>
+</ul>
+<div class="snippet-box">
+  <span class="snippet-label">Audit items left for later</span>
+  <div class="toc-row">
+    <span class="toc-chip">Role credit per project</span>
+    <span class="toc-chip">Home page reel</span>
+    <span class="toc-chip">Case-study rewrites</span>
+    <span class="toc-chip">Second pitch deck</span>
+    <span class="toc-chip">Curate Fine Arts/Animation down</span>
+  </div>
+</div>
+
+<h2>Open items for next session</h2>
+<ul class="open-items">
+  <li>Two audit items are image-only fixes Sanjay is handling himself: the "Hi i'm" capitalization and the yellow-on-white contrast issue, both baked into the locked hero background image, not in code</li>
+  <li>No phone number exists anywhere in the codebase — audit asked for a tappable one; needs Sanjay to supply it before it can be added</li>
+  <li>Fine Arts (37 images) and Animation (21 clips) are still full, uncurated collections per the audit's note — cutting to a best-of 8–12 is still open</li>
+  <li>Role credits (brief / role / tools, 3 lines per project, starting with Baby John) not started — audit's #2 priority, ~3h</li>
+  <li>Long-standing, still open: "Vincent Van Goah" filename spelling in Fine Arts, Studio Log's placeholder password <code>changeme</code>, no résumé link in the site header</li>
+</ul>
+
+<footer>
+  Sanace Website — internal dev log, not part of the public site.
+</footer>
+
+</body>
+</html>
