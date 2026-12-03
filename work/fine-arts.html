@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="../media/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../media/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../media/brand/favicon-192.png">
+  <link rel="apple-touch-icon" href="../media/brand/favicon-180.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#1A1511">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sanace">
+  <meta property="og:title" content="Fine Arts — Sanace">
+  <meta property="og:description" content="Sanjay K (Sanace) — Visual Designer. Animation · Storyboard · Pre-Vis. NID Ahmedabad alumnus.">
+  <meta property="og:image" content="https://sanace-website.vercel.app/media/brand/og-image.png">
+  <meta property="og:url" content="https://sanace-website.vercel.app/work/fine-arts.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fine Arts — Sanace">
+  <meta name="twitter:description" content="Sanjay K (Sanace) — Visual Designer. Animation · Storyboard · Pre-Vis. NID Ahmedabad alumnus.">
+  <meta name="twitter:image" content="https://sanace-website.vercel.app/media/brand/og-image.png">
+  <title>Fine Arts — Sanace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-pill">
+      <a href="../index.html" class="header-wordmark"><img src="../media/brand/header-pill.svg" alt="Sanace" class="header-wordmark-img"></a>
+      <nav class="header-nav" aria-label="Section">
+        <a href="../index.html#work" class="header-nav-link">Work</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+        </button>
+        <button class="header-menu-toggle" id="headerMenuToggle" aria-label="Toggle menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <a href="../index.html#contact" class="header-contact-btn">
+          <span class="reveal-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </span>Contact Now
+        </a>
+      </div>
+      <div class="header-mobile-menu" id="headerMobileMenu">
+        <a href="../index.html#work">Work</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="project-detail" id="fine-arts">
+      <div class="section-marker">
+        <span class="marker-num">&#9679;</span>
+        <span class="marker-label">//Fine Arts</span>
+        <span class="marker-meta"><a href="../index.html#work">&larr; Back to Work</a></span>
+      </div>
+      <h1 class="section-heading reveal">Fine Arts</h1>
+      <p class="section-lead reveal">This is where it all started &mdash; long before client work, it was just me, paper, and time.</p>
+      <p class="project-body reveal">A personal practice outside client work &mdash; portraits and studies, shown together as they are.</p>
+
+      <div class="storyboard-grid is-masonry" id="fineArtGrid"></div>
+    </section>
+  </main>
+
+  <div class="lightbox lightbox--stacked" id="fineArtLightbox" hidden role="dialog" aria-modal="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous piece">&#8249;</button>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next piece">&#8250;</button>
+    <div class="lightbox-stage">
+      <img class="lightbox-image" id="lightboxImage" src="" alt="">
+    </div>
+    <div class="lightbox-details">
+      <p class="lightbox-title" id="lightboxTitle"></p>
+      <p class="lightbox-medium" id="lightboxMedium" hidden></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <img src="../media/brand/footer-banner.svg" alt="Sanace Designs" class="site-footer-banner" width="1440" height="650" loading="lazy">
+    <ul class="site-footer-socials">
+      <li><a href="https://linkedin.com/in/snjyace" target="_blank" rel="noopener noreferrer" class="social-text-link">
+        <span class="reveal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span>linkedin.com/in/snjyace
+      </a></li>
+      <li><a href="#" class="social-text-link" id="backToTop">
+        <span class="reveal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></span>Back to top
+      </a></li>
+    </ul>
+  </footer>
+  <p class="footer-copyright">&copy; 2026 Sanace &middot; <a href="../index.html">v2</a></p>
+
+  <script>
+    window.FINE_ARTS = [
+      { src: "media/fine-arts/kamalhaasan-2016.jpg", title: "Kamal Haasan", medium: "Graphite pencil on paper" },
+      { src: "media/fine-arts/portrait-study-in-sepia-2017.jpg", title: "Portrait Study in Sepia", medium: "Sepia ink wash on paper" },
+      { src: "media/fine-arts/blue-jay-2015.jpg", title: "Blue Jay", medium: "Graphite pencil on paper" },
+      { src: "media/fine-arts/still-life-with-flowers-2015_.jpg", title: "Still Life with Flowers", medium: "Oil on canvas" },
+      { src: "media/fine-arts/bhagat-singh-netaji-subhas-chandra-bose-2016.jpg", title: "Bhagat Singh & Netaji Subhas Chandra Bose", medium: "Graphite and colored pencil on paper" },
+      { src: "media/fine-arts/ms-subbulakshmi-2016.jpg", title: "MS Subbulakshmi", medium: "Graphite pencil on paper" },
+      { src: "media/fine-arts/marie-curie-2016.jpg", title: "Marie Curie", medium: "Graphite pencil on paper" },
+      { src: "media/fine-arts/annadurai-2016.jpg", title: "Annadurai", medium: "Graphite pencil on paper" },
+      { src: "media/fine-arts/kirubanandha-variyar-2020.jpg", title: "Kirubanandha Variyar", medium: "Oil on canvas" },
+      { src: "media/fine-arts/nelson-mandela-2018.jpg", title: "Nelson Mandela", medium: "Oil on canvas" },
+      { src: "media/fine-arts/deer-by-the-stream-2016.jpg", title: "Deer by the Stream", medium: "Oil on canvas" },
+      { src: "media/fine-arts/still-life-with-bottle-and-fruit-2017.jpg", title: "Still Life with Bottle and Fruit", medium: "Oil on canvas" },
+      { src: "media/fine-arts/still-life-with-pomegranates-2017.jpg", title: "Still Life with Pomegranates", medium: "Oil on canvas" },
+      { src: "media/fine-arts/three-fruits-2017.jpg", title: "Three Fruits", medium: "Oil on canvas" },
+      { src: "media/fine-arts/still-life-with-flowers-2015.jpg", title: "Still Life with Flowers", medium: "Oil on canvas" },
+      { src: "media/fine-arts/sivakumar-2014.jpg", title: "Sivakumar", medium: "Watercolor on paper" },
+      { src: "media/fine-arts/vairamuthu-2014.jpg", title: "Vairamuthu", medium: "Watercolor on paper" },
+      { src: "media/fine-arts/study-of-expression-2017.jpg", title: "Study of Expression", medium: "Charcoal on paper" },
+      { src: "media/fine-arts/the-old-iron-box-2018.jpg", title: "The Old Iron Box", medium: "Charcoal on paper" },
+      { src: "media/fine-arts/apj-abdul-kalam-2015.jpg", title: "APJ Abdul Kalam", medium: "Graphite pencil on paper" },
+      { src: "media/fine-arts/anton-chekhov-2016.jpg", title: "Anton Chekhov", medium: "Graphite pencil on paper" },
+      { src: "media/fine-arts/vincent-van-goah-2016.jpg", title: "Vincent Van Gogh", medium: "Graphite pencil on paper" },
+      { src: "media/fine-arts/k-balachandar-2014.jpg", title: "K. Balachandar", medium: "Charcoal on paper" },
+      { src: "media/fine-arts/c-sylendra-babu-2018.jpg", title: "C. Sylendra Babu", medium: "Charcoal on paper" },
+      { src: "media/fine-arts/lenin-nov-2016.jpg", title: "Lenin", medium: "Oil on canvas" },
+      { src: "media/fine-arts/mahabalipuram-2016.jpg", title: "Mahabalipuram", medium: "Watercolor on paper" },
+      { src: "media/fine-arts/margaret-thatcher-2015.jpg", title: "Margaret Thatcher", medium: "Sanguine pencil on paper" },
+      { src: "media/fine-arts/mother-teresa-2015.jpg", title: "Mother Teresa", medium: "Oil on canvas" },
+      { src: "media/fine-arts/nelson-mandela-2016.jpg", title: "Nelson Mandela", medium: "Graphite pencil on paper" },
+      { src: "media/fine-arts/solitude-2015.jpg", title: "Solitude", medium: "Oil on canvas" },
+      { src: "media/fine-arts/mahatma-gandhi-2020.jpg", title: "Mahatma Gandhi", medium: "Digital ink sketch" },
+      { src: "media/fine-arts/kannadasan-2020.jpg", title: "Kannadasan", medium: "Digital painting" },
+      { src: "media/fine-arts/t-muthuraj-2020.jpg", title: "T. Muthuraj", medium: "Digital painting" },
+      { src: "media/fine-arts/nammalvar-2020.jpg", title: "Nammalvar", medium: "Digital painting" },
+      { src: "media/fine-arts/padmarajan-sir-2020.jpg", title: "Padmarajan Sir", medium: "Digital illustration" },
+      { src: "media/fine-arts/mariyappan-thangavelu-2017.jpg", title: "Mariyappan Thangavelu", medium: "Graphite pencil on paper" },
+      { src: "media/fine-arts/c-sylendra-babu-2018-scan.jpg", title: "C. Sylendra Babu", medium: "Graphite pencil on paper" }
+    ];
+  </script>
+  <script src="https://unpkg.com/lenis@1/dist/lenis.min.js"></script>
+  <script src="../js/script.js" defer></script>
+  <script>
+    (function () {
+      var grid = document.getElementById('fineArtGrid');
+      var pieces = window.FINE_ARTS || [];
+
+      pieces.forEach(function (piece, index) {
+        var fig = document.createElement('figure');
+        fig.className = 'storyboard-item';
+
+        var img = document.createElement('img');
+        img.src = piece.src;
+        img.alt = piece.title || 'Fine art piece';
+        img.loading = 'lazy';
+        fig.appendChild(img);
+
+        fig.addEventListener('click', function () {
+          openLightbox(index);
+        });
+
+        grid.appendChild(fig);
+      });
+
+      // Fullscreen lightbox
+
+      var lightbox = document.getElementById('fineArtLightbox');
+      var lightboxImage = document.getElementById('lightboxImage');
+      var lightboxTitle = document.getElementById('lightboxTitle');
+      var lightboxMedium = document.getElementById('lightboxMedium');
+      var lightboxClose = document.getElementById('lightboxClose');
+      var lightboxPrev = document.getElementById('lightboxPrev');
+      var lightboxNext = document.getElementById('lightboxNext');
+      var currentIndex = 0;
+
+      function render(index) {
+        var piece = pieces[index];
+        lightboxImage.src = piece.src;
+        lightboxImage.alt = piece.title || 'Fine art piece';
+        lightboxTitle.textContent = piece.title || '';
+        lightboxTitle.hidden = !piece.title;
+        lightboxMedium.textContent = piece.medium || '';
+        lightboxMedium.hidden = !piece.medium;
+      }
+
+      function openLightbox(index) {
+        currentIndex = index;
+        render(currentIndex);
+        lightbox.hidden = false;
+        document.body.style.overflow = 'hidden';
+        if (typeof lenis !== 'undefined' && lenis) {
+          lenis.stop();
+        }
+      }
+
+      function closeLightbox() {
+        lightbox.hidden = true;
+        document.body.style.overflow = '';
+        if (typeof lenis !== 'undefined' && lenis) {
+          lenis.start();
+        }
+      }
+
+      function showRelative(delta) {
+        currentIndex = (currentIndex + delta + pieces.length) % pieces.length;
+        render(currentIndex);
+      }
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightboxPrev.addEventListener('click', function () { showRelative(-1); });
+      lightboxNext.addEventListener('click', function () { showRelative(1); });
+
+      lightbox.addEventListener('click', function (e) {
+        if (!e.target.closest('.lightbox-image, .lightbox-details, .lightbox-close, .lightbox-nav')) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (lightbox.hidden) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') showRelative(-1);
+        if (e.key === 'ArrowRight') showRelative(1);
+      });
+    })();
+  </script>
+  <script>
+    document.getElementById('backToTop').addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

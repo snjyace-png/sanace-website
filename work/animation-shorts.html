@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="../media/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../media/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../media/brand/favicon-192.png">
+  <link rel="apple-touch-icon" href="../media/brand/favicon-180.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#1A1511">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sanace">
+  <meta property="og:title" content="Animation — Sanace">
+  <meta property="og:description" content="Sanjay K (Sanace) — Visual Designer. Animation · Storyboard · Pre-Vis. NID Ahmedabad alumnus.">
+  <meta property="og:image" content="https://sanace-website.vercel.app/media/brand/og-image.png">
+  <meta property="og:url" content="https://sanace-website.vercel.app/work/animation-shorts.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Animation — Sanace">
+  <meta name="twitter:description" content="Sanjay K (Sanace) — Visual Designer. Animation · Storyboard · Pre-Vis. NID Ahmedabad alumnus.">
+  <meta name="twitter:image" content="https://sanace-website.vercel.app/media/brand/og-image.png">
+  <title>Animation — Sanace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-pill">
+      <a href="../index.html" class="header-wordmark"><img src="../media/brand/header-pill.svg" alt="Sanace" class="header-wordmark-img"></a>
+      <nav class="header-nav" aria-label="Section">
+        <a href="../index.html#work" class="header-nav-link">Work</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+        </button>
+        <button class="header-menu-toggle" id="headerMenuToggle" aria-label="Toggle menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <a href="../index.html#contact" class="header-contact-btn">
+          <span class="reveal-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </span>Contact Now
+        </a>
+      </div>
+      <div class="header-mobile-menu" id="headerMobileMenu">
+        <a href="../index.html#work">Work</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="project-detail" id="animation-shorts">
+      <div class="section-marker">
+        <span class="marker-num">&#9679;</span>
+        <span class="marker-label">//Animation</span>
+        <span class="marker-meta"><a href="../index.html#work">&larr; Back to Work</a></span>
+      </div>
+      <h1 class="section-heading reveal">Animation</h1>
+      <p class="section-lead reveal">Hobby work outside client briefs &mdash; short animated pieces made for the fun of finishing them.</p>
+      <p class="project-body reveal">A running collection of personal animation tests and shorts, shown together as they are.</p>
+
+      <div class="storyboard-grid is-masonry" id="animShortsGrid"></div>
+    </section>
+  </main>
+
+  <div class="lightbox lightbox--stacked" id="animShortsLightbox" hidden role="dialog" aria-modal="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous clip">&#8249;</button>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next clip">&#8250;</button>
+    <div class="lightbox-stage">
+      <video class="lightbox-video" id="lightboxVideo" src="" controls playsinline></video>
+    </div>
+    <div class="lightbox-details">
+      <p class="lightbox-title" id="lightboxTitle"></p>
+      <p class="lightbox-medium" id="lightboxCaption" hidden></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <img src="../media/brand/footer-banner.svg" alt="Sanace Designs" class="site-footer-banner" width="1440" height="650" loading="lazy">
+    <ul class="site-footer-socials">
+      <li><a href="https://linkedin.com/in/snjyace" target="_blank" rel="noopener noreferrer" class="social-text-link">
+        <span class="reveal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span>linkedin.com/in/snjyace
+      </a></li>
+      <li><a href="#" class="social-text-link" id="backToTop">
+        <span class="reveal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></span>Back to top
+      </a></li>
+    </ul>
+  </footer>
+  <p class="footer-copyright">&copy; 2026 Sanace &middot; <a href="../index.html">v2</a></p>
+
+  <script>
+    window.ANIMATION_SHORTS = [
+      { src: "media/animation-shorts/save-vadenthangal.mp4", title: "Save Vadenthangal", caption: "" },
+      { src: "media/animation-shorts/first-short.mp4", title: "First Short", caption: "" },
+      { src: "media/animation-shorts/eggs.mp4", title: "Eggs", caption: "" },
+      { src: "media/animation-shorts/aadu.mp4", title: "Aadu", caption: "" },
+      { src: "media/animation-shorts/csk-walk.mp4", title: "CSK Walk", caption: "" },
+      { src: "media/animation-shorts/lightbox-assignment.mp4", title: "Lightbox Assignment", caption: "" },
+      { src: "media/animation-shorts/mask.mp4", title: "Mask", caption: "" },
+      { src: "media/animation-shorts/robot-scene.mp4", title: "Robot Scene", caption: "" },
+      { src: "media/animation-shorts/melies-study.mp4", title: "Méliès Study", caption: "" },
+      { src: "media/animation-shorts/a-visitor.mp4", title: "A Visitor", caption: "" },
+      { src: "media/animation-shorts/castaway.mp4", title: "Castaway", caption: "" },
+      { src: "media/animation-shorts/basketball-promo.mp4", title: "Basketball Promo", caption: "" },
+      { src: "media/animation-shorts/international-day-of-yoga.mp4", title: "International Day of Yoga", caption: "" },
+      { src: "media/animation-shorts/june-5-short.mp4", title: "June 5 Short", caption: "" },
+      { src: "media/animation-shorts/learnings.mp4", title: "Learnings", caption: "" },
+      { src: "media/animation-shorts/mf-short.mp4", title: "MF Short", caption: "" },
+      { src: "media/animation-shorts/midhi-lays.mp4", title: "Midhi Lays", caption: "" },
+      { src: "media/animation-shorts/msv.mp4", title: "MSV", caption: "" },
+      { src: "media/animation-shorts/pongal-promo.mp4", title: "Pongal Promo", caption: "" },
+      { src: "media/animation-shorts/quarantine-days.mp4", title: "Quarantine Days", caption: "" },
+      { src: "media/animation-shorts/the-boy-who-harnessed-the-wind.mp4", title: "The Boy Who Harnessed the Wind", caption: "" }
+    ];
+  </script>
+  <script src="https://unpkg.com/lenis@1/dist/lenis.min.js"></script>
+  <script src="../js/script.js" defer></script>
+  <script>
+    (function () {
+      var grid = document.getElementById('animShortsGrid');
+      var clips = window.ANIMATION_SHORTS || [];
+
+      var visibilityObserver = ('IntersectionObserver' in window)
+        ? new IntersectionObserver(function (records) {
+            records.forEach(function (record) {
+              var video = record.target;
+              if (record.isIntersecting) {
+                video.play().catch(function () {});
+              } else {
+                video.pause();
+              }
+            });
+          }, { threshold: 0.15 })
+        : null;
+
+      clips.forEach(function (clip, index) {
+        var fig = document.createElement('figure');
+        fig.className = 'storyboard-item';
+
+        var video = document.createElement('video');
+        video.src = clip.src;
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        video.setAttribute('aria-label', clip.title || 'Animation short');
+        fig.appendChild(video);
+
+        fig.addEventListener('click', function () {
+          openLightbox(index);
+        });
+
+        grid.appendChild(fig);
+
+        if (visibilityObserver) {
+          visibilityObserver.observe(video);
+        } else {
+          video.autoplay = true;
+        }
+      });
+
+      // Fullscreen lightbox
+
+      var lightbox = document.getElementById('animShortsLightbox');
+      var lightboxVideo = document.getElementById('lightboxVideo');
+      var lightboxTitle = document.getElementById('lightboxTitle');
+      var lightboxCaption = document.getElementById('lightboxCaption');
+      var lightboxClose = document.getElementById('lightboxClose');
+      var lightboxPrev = document.getElementById('lightboxPrev');
+      var lightboxNext = document.getElementById('lightboxNext');
+      var currentIndex = 0;
+
+      function render(index) {
+        var clip = clips[index];
+        lightboxVideo.src = clip.src;
+        lightboxVideo.muted = false;
+        lightboxVideo.currentTime = 0;
+        lightboxVideo.play().catch(function () {});
+        lightboxTitle.textContent = clip.title || '';
+        lightboxTitle.hidden = !clip.title;
+        lightboxCaption.textContent = clip.caption || '';
+        lightboxCaption.hidden = !clip.caption;
+      }
+
+      function openLightbox(index) {
+        currentIndex = index;
+        render(currentIndex);
+        lightbox.hidden = false;
+        document.body.style.overflow = 'hidden';
+        if (typeof lenis !== 'undefined' && lenis) {
+          lenis.stop();
+        }
+      }
+
+      function closeLightbox() {
+        lightboxVideo.pause();
+        lightboxVideo.currentTime = 0;
+        lightbox.hidden = true;
+        document.body.style.overflow = '';
+        if (typeof lenis !== 'undefined' && lenis) {
+          lenis.start();
+        }
+      }
+
+      function showRelative(delta) {
+        currentIndex = (currentIndex + delta + clips.length) % clips.length;
+        render(currentIndex);
+      }
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightboxPrev.addEventListener('click', function () { showRelative(-1); });
+      lightboxNext.addEventListener('click', function () { showRelative(1); });
+
+      lightbox.addEventListener('click', function (e) {
+        if (!e.target.closest('.lightbox-video, .lightbox-details, .lightbox-close, .lightbox-nav')) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (lightbox.hidden) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') showRelative(-1);
+        if (e.key === 'ArrowRight') showRelative(1);
+      });
+    })();
+  </script>
+  <script>
+    document.getElementById('backToTop').addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
