@@ -1253,10 +1253,10 @@ body > footer.site-footer { margin-top: 3rem; }
   margin: 0 auto;
 }
 
-/* The contact plate alone needs the full 1066px vector width -- every other
+/* The contact plate alone needs the full 940px frame width -- every other
    .project-detail section (case-study body copy) keeps the 42rem cap above. */
 #contact.project-detail {
-  max-width: 66.626rem;
+  max-width: 58.75rem;
 }
 
 .section-marker {
@@ -1307,20 +1307,19 @@ body > footer.site-footer { margin-top: 3rem; }
   margin-bottom: 1.5rem;
 }
 
-/* Contact card -- recreated exactly from the Dev Mode CSS export of
-   assets/Contact Card.svg's "Contact-card" frame: 1066.02x628.63 plate,
-   content block (Frame426/425/424) centered both axes, Fraunces italic 900
-   headline, Montserrat 500 body, 48px icons. The swirl watermark is the
-   literal clipped vector subtree pulled out of the same source file (see
-   media/brand/contact-card-swirl.svg), not a recreation. */
+/* Contact card -- recreated exactly from the Dev Mode CSS export of the
+   "Frame" / "contact card _ bg 1" component: 940x561 plate, content block
+   (Frame426/425/424) centered both axes, Fraunces italic 900 headline,
+   Montserrat 500 body, 48px icons. The background is the literal exported
+   PNG (assets/contact card _ bg.png), not a recreation. */
 .contact-card {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  max-width: 66.626rem;
-  aspect-ratio: 1066.02 / 628.63;
+  max-width: 58.75rem;
+  aspect-ratio: 940 / 561;
   margin: 1.5rem auto 0;
   padding: 1.5rem;
   border: 1.5px solid var(--c-border);
@@ -1345,6 +1344,7 @@ body > footer.site-footer { margin-top: 3rem; }
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
   z-index: 0;
   pointer-events: none;
   transform: translate(var(--parallax-x), var(--parallax-y));
