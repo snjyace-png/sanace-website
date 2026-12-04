@@ -1390,6 +1390,68 @@ body > footer.site-footer { margin-top: 3rem; }
 
 .contact-direct-list .social-text-link:hover { color: var(--c-accent); }
 
+/* CTA row below the project cards -- recreated from a Figma Dev Mode CSS
+   export: a filled button and an outline button, each swapping yellow for
+   orange (with the same inset glow on the filled one) on hover/focus. */
+.work-cta-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 2rem auto 0;
+  padding: 0 1.5rem;
+}
+
+.cta-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 12px 2px;
+  font-family: 'Oswald', var(--font-display);
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cta-btn--fill {
+  width: 115px;
+  height: 32px;
+  background: #FFD700;
+  border-radius: 2px;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 30px;
+  letter-spacing: 2px;
+  color: #1A1A1A;
+}
+
+.cta-btn--fill:hover,
+.cta-btn--fill:focus-visible {
+  background: #FFA500;
+  box-shadow: inset 0px -6px 8px #FFD700, inset 0px 6px 8px #FFD700;
+}
+
+.cta-btn--outline {
+  width: 119px;
+  height: 29px;
+  border: 1px solid #FFD700;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 27px;
+  letter-spacing: 4px;
+  color: #FFD700;
+}
+
+.cta-btn--outline:hover,
+.cta-btn--outline:focus-visible {
+  border-color: #FFA500;
+  color: #FFA500;
+}
+
 .case-meta {
   display: flex;
   flex-wrap: wrap;
