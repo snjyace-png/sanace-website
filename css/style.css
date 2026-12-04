@@ -1326,8 +1326,6 @@ body > footer.site-footer { margin-top: 3rem; }
   border-radius: 2rem;
   background-color: var(--c-bg);
   overflow: hidden;
-  --parallax-x: 0px;
-  --parallax-y: 0px;
 }
 
 @media (max-width: 640px) {
@@ -1347,8 +1345,6 @@ body > footer.site-footer { margin-top: 3rem; }
   object-fit: cover;
   z-index: 0;
   pointer-events: none;
-  transform: translate(var(--parallax-x), var(--parallax-y));
-  transition: transform 0.2s ease-out;
 }
 
 :root[data-theme="dark"] .contact-card-swirl { opacity: 0.35; }
@@ -1362,8 +1358,6 @@ body > footer.site-footer { margin-top: 3rem; }
   gap: 3.25rem;
   width: min(100%, 41.6875rem);
   text-align: center;
-  transform: translate(calc(var(--parallax-x) * -0.4), calc(var(--parallax-y) * -0.4));
-  transition: transform 0.2s ease-out;
 }
 
 .contact-card-heading {
