@@ -1319,11 +1319,11 @@ body > footer.site-footer { margin-top: 3rem; }
   justify-content: center;
   width: 100%;
   max-width: 58.75rem;
-  aspect-ratio: 940 / 561;
+  aspect-ratio: 940 / 560;
   margin: 1.5rem auto 0;
   padding: 1.5rem;
   border: 1.5px solid var(--c-border);
-  border-radius: 1.25rem;
+  border-radius: 2rem;
   background-color: var(--c-bg);
   overflow: hidden;
   --parallax-x: 0px;
