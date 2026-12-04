@@ -1253,6 +1253,12 @@ body > footer.site-footer { margin-top: 3rem; }
   margin: 0 auto;
 }
 
+/* The contact plate alone needs the full 1066px vector width -- every other
+   .project-detail section (case-study body copy) keeps the 42rem cap above. */
+#contact.project-detail {
+  max-width: 66.626rem;
+}
+
 .section-marker {
   display: flex;
   align-items: center;
@@ -1304,16 +1310,20 @@ body > footer.site-footer { margin-top: 3rem; }
 /* Contact card -- recreates the business card's back face (assets/Contact
    Card.svg): heading/lead/links on a plain surface, with a faint swirl
    watermark behind that drifts a little slower than the text on cursor
-   move, for a mild parallax separation between the two layers. */
+   move, for a mild parallax separation between the two layers. The plate
+   itself is sized to the source file's exact 1066.02x628.63 vector
+   (aspect-ratio below), white fill via --c-bg (#FFFFFF in light theme,
+   already an exact match -- kept as a variable so dark theme still works). */
 .contact-card {
   position: relative;
-  max-width: 40rem;
+  width: 100%;
+  max-width: 66.626rem;
+  aspect-ratio: 1066.02 / 628.63;
   margin: 1.5rem auto 0;
   padding: 2.75rem 2.25rem;
   border: 1.5px solid var(--c-border);
   border-radius: 1.25rem;
   background-color: var(--c-bg);
-  overflow: hidden;
   --parallax-x: 0px;
   --parallax-y: 0px;
 }
@@ -1321,6 +1331,14 @@ body > footer.site-footer { margin-top: 3rem; }
 @media (min-width: 640px) {
   .contact-card {
     padding: 3rem;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Below the plate's own content-minimum width, let height reflow instead
+     of clipping the three contact rows under the fixed ratio. */
+  .contact-card {
+    aspect-ratio: auto;
   }
 }
 
