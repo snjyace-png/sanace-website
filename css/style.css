@@ -1307,106 +1307,136 @@ body > footer.site-footer { margin-top: 3rem; }
   margin-bottom: 1.5rem;
 }
 
-/* Contact card -- recreates the business card's back face (assets/Contact
-   Card.svg): heading/lead/links on a plain surface, with a faint swirl
-   watermark behind that drifts a little slower than the text on cursor
-   move, for a mild parallax separation between the two layers. The plate
-   itself is sized to the source file's exact 1066.02x628.63 vector
-   (aspect-ratio below), white fill via --c-bg (#FFFFFF in light theme,
-   already an exact match -- kept as a variable so dark theme still works). */
+/* Contact card -- recreated exactly from the Dev Mode CSS export of
+   assets/Contact Card.svg's "Contact-card" frame: 1066.02x628.63 plate,
+   content block (Frame426/425/424) centered both axes, Fraunces italic 900
+   headline, Montserrat 500 body, 48px icons. The swirl watermark is the
+   literal clipped vector subtree pulled out of the same source file (see
+   media/brand/contact-card-swirl.svg), not a recreation. */
 .contact-card {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   max-width: 66.626rem;
   aspect-ratio: 1066.02 / 628.63;
   margin: 1.5rem auto 0;
-  padding: 2.75rem 2.25rem;
+  padding: 1.5rem;
   border: 1.5px solid var(--c-border);
   border-radius: 1.25rem;
   background-color: var(--c-bg);
+  overflow: hidden;
   --parallax-x: 0px;
   --parallax-y: 0px;
 }
 
-@media (min-width: 640px) {
-  .contact-card {
-    padding: 3rem;
-  }
-}
-
 @media (max-width: 640px) {
   /* Below the plate's own content-minimum width, let height reflow instead
-     of clipping the three contact rows under the fixed ratio. */
+     of clipping the content block under the fixed ratio. */
   .contact-card {
     aspect-ratio: auto;
+    padding: 2.5rem 1.5rem;
   }
 }
 
-/* Four corners of the card's own swirl watermark (assets/Contact Card.svg
-   has the same flowing line pattern bleeding from all four corners, not
-   just one side) -- same asset, mirrored/flipped per corner. */
-.contact-card-swirls {
+.contact-card-swirl {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 0;
-  overflow: hidden;
   pointer-events: none;
   transform: translate(var(--parallax-x), var(--parallax-y));
   transition: transform 0.2s ease-out;
 }
 
-.contact-swirl {
-  position: absolute;
-  width: 34%;
-  aspect-ratio: 462.33 / 1079.9;
-  background-color: var(--c-text);
-  opacity: 0.05;
-  -webkit-mask-image: url("../media/brand/swirl-texture.svg");
-  mask-image: url("../media/brand/swirl-texture.svg");
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-}
-
-.contact-swirl--tl { top: -18%; left: -10%; }
-.contact-swirl--tr { top: -18%; right: -10%; transform: scaleX(-1); }
-.contact-swirl--bl { bottom: -18%; left: -10%; transform: scaleY(-1); }
-.contact-swirl--br { bottom: -18%; right: -10%; transform: scale(-1, -1); }
+:root[data-theme="dark"] .contact-card-swirl { opacity: 0.35; }
 
 .contact-card-id {
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.25rem;
+  width: min(100%, 41.6875rem);
   text-align: center;
   transform: translate(calc(var(--parallax-x) * -0.4), calc(var(--parallax-y) * -0.4));
   transition: transform 0.2s ease-out;
 }
 
-.contact-card-id .section-heading,
-.contact-card-id .section-lead {
-  margin-left: auto;
-  margin-right: auto;
+.contact-card-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  width: 100%;
 }
+
+.contact-card-title {
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(2.25rem, 1.2rem + 4vw, 3.75rem);
+  line-height: 1.233;
+  letter-spacing: normal;
+  color: #2B2521;
+  margin: 0;
+}
+
+:root[data-theme="dark"] .contact-card-title { color: var(--c-text); }
+
+.contact-card-lead {
+  font-family: "Montserrat", sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: clamp(1.1rem, 0.8rem + 1.2vw, 2rem);
+  line-height: 1.22;
+  color: #2B2521;
+  max-width: 100%;
+  margin: 0;
+}
+
+:root[data-theme="dark"] .contact-card-lead { color: var(--c-muted); }
 
 .contact-direct-list {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
-  margin: 1.5rem auto 0;
-  width: fit-content;
+  align-items: flex-start;
+  gap: 1.25rem;
+  width: min(100%, 32.0625rem);
+  margin: 0;
   text-align: left;
   list-style: none;
 }
 
+.contact-direct-list li { width: 100%; }
+
 .contact-direct-list .social-text-link {
-  color: var(--c-text);
-  font-size: clamp(1.1rem, 1.3vw, 1.3rem);
-  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-family: "Montserrat", sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: clamp(1.05rem, 0.75rem + 1.2vw, 2rem);
+  line-height: 1.22;
+  color: #2B2521;
 }
 
+:root[data-theme="dark"] .contact-direct-list .social-text-link { color: var(--c-text); }
+
 .contact-direct-list .social-text-link:hover { color: var(--c-accent); }
+
+.contact-icon {
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  display: inline-flex;
+}
+
+.contact-icon svg { width: 100%; height: 100%; display: block; }
 
 /* CTA row below the project cards -- recreated from a Figma Dev Mode CSS
    export: a filled button and an outline button, each swapping yellow for
