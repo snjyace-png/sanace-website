@@ -83,6 +83,31 @@ if (!prefersReduced) {
   })();
 }
 
+// Contact card parallax -- the swirl watermark (::before) and the text/link
+// column drift at different rates and opposite directions on cursor move,
+// a mild depth cue between the two layers. Kept tight (+/-6px) since this
+// sits right above the footer, not a hero.
+if (!prefersReduced && window.matchMedia('(pointer: fine)').matches) {
+  (function () {
+    var contactCard = document.querySelector('.contact-card');
+    if (!contactCard) return;
+    var maxOffset = 6;
+
+    contactCard.addEventListener('mousemove', function (e) {
+      var rect = contactCard.getBoundingClientRect();
+      var relX = (e.clientX - rect.left) / rect.width - 0.5;
+      var relY = (e.clientY - rect.top) / rect.height - 0.5;
+      contactCard.style.setProperty('--parallax-x', (relX * maxOffset * 2).toFixed(1) + 'px');
+      contactCard.style.setProperty('--parallax-y', (relY * maxOffset * 2).toFixed(1) + 'px');
+    });
+
+    contactCard.addEventListener('mouseleave', function () {
+      contactCard.style.setProperty('--parallax-x', '0px');
+      contactCard.style.setProperty('--parallax-y', '0px');
+    });
+  })();
+}
+
 // Mobile hamburger: toggles .header-mobile-menu open/closed, closes on an
 // outside click or on picking a link (so it doesn't linger after navigating
 // to a same-page anchor).
