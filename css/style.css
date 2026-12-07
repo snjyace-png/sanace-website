@@ -1254,9 +1254,13 @@ body > footer.site-footer { margin-top: 3rem; }
 }
 
 /* The contact plate alone needs the full 940px frame width -- every other
-   .project-detail section (case-study body copy) keeps the 42rem cap above. */
+   .project-detail section (case-study body copy) keeps the 42rem cap above.
+   width:100% is required here: the card's only normal-flow content is now a
+   visually-hidden link list (the artwork + hotspots are both absolutely
+   positioned), so there's no real content left to shrink-to-fit around. */
 #contact.project-detail {
   max-width: 58.75rem;
+  width: 100%;
 }
 
 .section-marker {
@@ -1307,130 +1311,47 @@ body > footer.site-footer { margin-top: 3rem; }
   margin-bottom: 1.5rem;
 }
 
-/* Contact card -- recreated exactly from the Dev Mode CSS export of the
-   "Frame" / "contact card _ bg 1" component: 940x561 plate, content block
-   (Frame426/425/424) centered both axes, Fraunces italic 900 headline,
-   Montserrat 500 body, 48px icons. The background is the literal exported
-   PNG (assets/contact card _ bg.png), not a recreation. */
+/* Contact card -- the exact exported card (assets/Contact Card.svg) used
+   as-is, with invisible link hotspots laid over the WhatsApp/Gmail/LinkedIn
+   rows at the same relative position the artwork draws them at. */
 .contact-card {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 100%;
   max-width: 58.75rem;
-  aspect-ratio: 940 / 560;
+  aspect-ratio: 1067 / 629;
   margin: 1.5rem auto 0;
-  padding: 1.5rem;
   border: 1.5px solid var(--c-border);
   border-radius: 2rem;
   background-color: var(--c-bg);
   overflow: hidden;
 }
 
-@media (max-width: 640px) {
-  /* Below the plate's own content-minimum width, let height reflow instead
-     of clipping the content block under the fixed ratio. */
-  .contact-card {
-    aspect-ratio: auto;
-    padding: 2.5rem 1.5rem;
-  }
-}
-
-.contact-card-swirl {
+.contact-card-img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  z-index: 0;
-  pointer-events: none;
+  display: block;
+  object-fit: contain;
 }
 
-:root[data-theme="dark"] .contact-card-swirl { opacity: 0.35; }
-
-.contact-card-id {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3.25rem;
-  width: min(100%, 41.6875rem);
-  text-align: center;
+.contact-card-hotspot {
+  position: absolute;
+  display: block;
 }
 
-.contact-card-heading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
-  width: 100%;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
-
-.contact-card-title {
-  font-family: "Fraunces", serif;
-  font-style: italic;
-  font-weight: 900;
-  font-size: clamp(2.25rem, 1.2rem + 4vw, 3.75rem);
-  line-height: 1.233;
-  letter-spacing: normal;
-  color: #2B2521;
-  margin: 0;
-}
-
-:root[data-theme="dark"] .contact-card-title { color: var(--c-text); }
-
-.contact-card-lead {
-  font-family: "Montserrat", sans-serif;
-  font-style: normal;
-  font-weight: 500;
-  font-size: clamp(1.1rem, 0.8rem + 1.2vw, 2rem);
-  line-height: 1.22;
-  color: #2B2521;
-  max-width: 100%;
-  margin: 0;
-}
-
-:root[data-theme="dark"] .contact-card-lead { color: var(--c-muted); }
-
-.contact-direct-list {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.25rem;
-  width: min(100%, 32.0625rem);
-  margin: 0;
-  text-align: left;
-  list-style: none;
-}
-
-.contact-direct-list li { width: 100%; }
-
-.contact-direct-list .social-text-link {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  font-family: "Montserrat", sans-serif;
-  font-style: normal;
-  font-weight: 500;
-  font-size: clamp(1.05rem, 0.75rem + 1.2vw, 2rem);
-  line-height: 1.22;
-  color: #2B2521;
-}
-
-:root[data-theme="dark"] .contact-direct-list .social-text-link { color: var(--c-text); }
-
-.contact-direct-list .social-text-link:hover { color: var(--c-accent); }
-
-.contact-icon {
-  flex-shrink: 0;
-  width: 3rem;
-  height: 3rem;
-  display: inline-flex;
-}
-
-.contact-icon svg { width: 100%; height: 100%; display: block; }
 
 /* CTA row below the project cards -- recreated from a Figma Dev Mode CSS
    export: a filled button and an outline button, each swapping yellow for
