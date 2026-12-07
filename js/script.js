@@ -136,7 +136,7 @@ if (!prefersReduced && window.matchMedia('(pointer: fine)').matches) {
   applyMagnetic('.hero-link, .section-marker a', 6);
   applyMagnetic('.social-text-link', 6, 'translateY(-3px)');
   applyMagnetic('.contact-cta-icon', 8);
-  applyMagnetic('.contact-card-hotspot', 6);
+  applyMagnetic('.contact-card-hotspot', 6, 'scale(1.08)');
 }
 
 // Measure each hero-name flip-letter's actual "old"/"new" glyph widths,

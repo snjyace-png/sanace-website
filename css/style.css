@@ -1342,7 +1342,7 @@ body > footer.site-footer { margin-top: 3rem; }
   border-radius: 999px;
   background: color-mix(in oklch, var(--c-accent) 16%, transparent);
   opacity: 0;
-  transition: opacity var(--dur-fast) ease;
+  transition: opacity var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out-sharp);
 }
 
 .contact-card-hotspot:hover,
