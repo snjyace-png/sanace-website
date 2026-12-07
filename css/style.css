@@ -1339,6 +1339,15 @@ body > footer.site-footer { margin-top: 3rem; }
 .contact-card-hotspot {
   position: absolute;
   display: block;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--c-accent) 16%, transparent);
+  opacity: 0;
+  transition: opacity var(--dur-fast) ease;
+}
+
+.contact-card-hotspot:hover,
+.contact-card-hotspot:focus-visible {
+  opacity: 1;
 }
 
 .sr-only {
