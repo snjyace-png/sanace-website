@@ -1313,6 +1313,10 @@ body > footer.site-footer { margin-top: 3rem; }
    Montserrat 500 body, 48px icons. The background is the literal exported
    PNG (assets/contact card _ bg.png), not a recreation. Real text/icon
    elements (not a flat image) so the magnetic hover can actually move them. */
+/* No fixed aspect-ratio: at viewport widths roughly between 640px and
+   1030px the content (heading + 3 link rows) needs more height than a
+   940:560 ratio gives at that width, clipping text under overflow:hidden.
+   Sizing to content at every width avoids that entirely. */
 .contact-card {
   position: relative;
   display: flex;
@@ -1320,22 +1324,12 @@ body > footer.site-footer { margin-top: 3rem; }
   justify-content: center;
   width: 100%;
   max-width: 58.75rem;
-  aspect-ratio: 940 / 560;
   margin: 1.5rem auto 0;
-  padding: 1.5rem;
+  padding: 2.5rem 1.5rem;
   border: 1.5px solid var(--c-border);
   border-radius: 2rem;
   background-color: var(--c-bg);
   overflow: hidden;
-}
-
-@media (max-width: 640px) {
-  /* Below the plate's own content-minimum width, let height reflow instead
-     of clipping the content block under the fixed ratio. */
-  .contact-card {
-    aspect-ratio: auto;
-    padding: 2.5rem 1.5rem;
-  }
 }
 
 .contact-card-swirl {
