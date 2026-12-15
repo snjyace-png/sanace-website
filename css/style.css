@@ -756,6 +756,37 @@ main {
   background-color: var(--c-border);
 }
 
+.project-card-media--locked {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--c-text);
+}
+
+.project-card-locked-label {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+}
+
+/* Other Work -- same shuffled-deck card style as #work, demoted below the
+   fold and given its own section-marker label so the primary grid above
+   reads as the storyboard/previz focus and this reads as range. */
+.other-work {
+  width: 100%;
+  padding: 0 clamp(1.5rem, 6vw, 4rem);
+}
+
+.other-work .section-marker { justify-content: center; }
+
+.other-work .projects-cards {
+  padding-left: 0;
+  padding-right: 0;
+}
+
 .project-card-media img {
   display: block;
   width: 100%;
